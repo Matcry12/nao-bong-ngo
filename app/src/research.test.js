@@ -9,6 +9,12 @@ import {
   buildRow,
   sendRow,
   fetchSummary,
+  OUTBOX_KEY,
+  OUTBOX_MAX,
+  loadOutbox,
+  queueRow,
+  flushOutbox,
+  sendOrQueue,
 } from './research.js'
 
 const fakeStorage = (initial = {}) => {
@@ -262,5 +268,61 @@ describe('fetchSummary', () => {
       },
     })
     await expect(fetchSummary('https://x', badJson)).resolves.toBeNull()
+  })
+})
+
+describe('outbox', () => {
+  const mk = (day, extra = {}) => ({ clientId: 'c', day, timestamp: `t${day}`, ...extra })
+  const okFetch = () => vi.fn(async () => ({}))
+  const failFetch = () => vi.fn(async () => { throw new Error('offline') })
+  const storageWithRemove = (initial) => {
+    const s = fakeStorage(initial)
+    s.removeItem = (k) => s._map.delete(k)
+    return s
+  }
+
+  it('queues, dedupes by clientId+day, and caps size', () => {
+    const s = storageWithRemove()
+    queueRow(s, mk(1, { score: 1 }))
+    queueRow(s, mk(1, { score: 2 }))
+    expect(loadOutbox(s)).toEqual([mk(1, { score: 2 })])
+    for (let i = 0; i < OUTBOX_MAX + 5; i += 1) queueRow(s, { clientId: `c${i}`, day: 1 })
+    expect(loadOutbox(s)).toHaveLength(OUTBOX_MAX)
+  })
+  it('survives corrupt or throwing storage', () => {
+    expect(loadOutbox(fakeStorage({ [OUTBOX_KEY]: '{bad' }))).toEqual([])
+    expect(() => queueRow(throwingStorage, mk(1))).not.toThrow()
+    expect(loadOutbox(throwingStorage)).toEqual([])
+  })
+  it('sendOrQueue queues on failure, not on success', async () => {
+    const s = storageWithRemove()
+    expect(await sendOrQueue(s, 'http://x', mk(1), okFetch())).toBe(true)
+    expect(loadOutbox(s)).toEqual([])
+    expect(await sendOrQueue(s, 'http://x', mk(1), failFetch())).toBe(false)
+    expect(loadOutbox(s)).toEqual([mk(1)])
+  })
+  it('sendOrQueue queues without fetching when offline', async () => {
+    vi.stubGlobal('navigator', { onLine: false })
+    const s = storageWithRemove()
+    const f = okFetch()
+    expect(await sendOrQueue(s, 'http://x', mk(1), f)).toBe(false)
+    expect(f).not.toHaveBeenCalled()
+    expect(loadOutbox(s)).toEqual([mk(1)])
+  })
+  it('flush sends all and empties the queue', async () => {
+    const s = storageWithRemove()
+    queueRow(s, mk(1))
+    queueRow(s, mk(21))
+    const f = okFetch()
+    expect(await flushOutbox(s, 'http://x', f)).toBe(2)
+    expect(f).toHaveBeenCalledTimes(2)
+    expect(loadOutbox(s)).toEqual([])
+  })
+  it('flush stops at first failure and keeps the rest', async () => {
+    const s = storageWithRemove()
+    queueRow(s, mk(1))
+    queueRow(s, mk(21))
+    expect(await flushOutbox(s, 'http://x', failFetch())).toBe(0)
+    expect(loadOutbox(s)).toHaveLength(2)
   })
 })

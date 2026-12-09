@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { readTextStream, askCoach } from './coach.js'
 
 const enc = new TextEncoder()
@@ -42,6 +42,14 @@ describe('askCoach streaming', () => {
   it('429 -> rateLimited fallback', async () => {
     globalThis.fetch = async () => ({ ok: false, status: 429, headers: { get: () => 'application/json' } })
     expect(await askCoach({ messages: msgs })).toEqual({ fallback: true, rateLimited: true })
+  })
+  it('offline -> offline fallback without fetching', async () => {
+    let called = false
+    globalThis.fetch = async () => { called = true }
+    vi.stubGlobal('navigator', { onLine: false })
+    expect(await askCoach({ messages: msgs })).toEqual({ fallback: true, offline: true })
+    expect(called).toBe(false)
+    vi.unstubAllGlobals()
   })
   it('json still works', async () => {
     globalThis.fetch = async () => ({ ok: true, headers: { get: () => 'application/json' }, json: async () => ({ crisis: true }) })

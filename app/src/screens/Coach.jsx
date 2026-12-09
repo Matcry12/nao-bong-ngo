@@ -43,6 +43,7 @@ export default function Coach({ context, onClose }) {
       if (!alive.current) return
       setLive('')
       if (r.reply) setMsgs([{ role: 'assistant', content: r.reply }])
+      else if (r.offline) setMsgs([{ role: 'assistant', content: coach.offline, local: true }])
       else setMsgs(coach.fallback.opening(context).map((content) => ({ role: 'assistant', content, local: true })))
       setBusy(false)
     })
@@ -78,7 +79,7 @@ export default function Coach({ context, onClose }) {
     setLive('')
     if (r.crisis) push({ role: 'assistant', crisis: true, local: true })
     else if (r.reply) push({ role: 'assistant', content: r.reply })
-    else push({ role: 'assistant', content: r.rateLimited ? coach.rateLimited : (coach.fallback.replies[content] ?? coach.fallback.generic), local: true })
+    else push({ role: 'assistant', content: r.offline ? coach.offline : r.rateLimited ? coach.rateLimited : (coach.fallback.replies[content] ?? coach.fallback.generic), local: true })
     setBusy(false)
   }
 

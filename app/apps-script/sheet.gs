@@ -21,13 +21,79 @@ const HEADERS = [
 ]
 
 const LOCK_TIMEOUT_MS = 30000
+const VALID_DAYS = [1, 7, 21] // 7 = dòng cũ của thử thách 7 ngày
+const MAX_ROWS_PER_HOUR = 10 // mỗi clientId
+const RATE_WINDOW_SECONDS = 3600
+const MAX_SHORT_TEXT = 60
+const MAX_LONG_TEXT = 500
+const MAX_CLIENT_ID = 64
+
+function jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON)
+}
+
+function isNumberIn(value, min, max) {
+  return typeof value === 'number' && isFinite(value) && value >= min && value <= max
+}
+
+function isTextUpTo(value, max) {
+  return typeof value === 'string' && value.length <= max
+}
+
+// Trả về chuỗi lỗi, hoặc '' nếu hợp lệ.
+function validatePayload(p) {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return 'payload'
+  if (!isTextUpTo(p.clientId, MAX_CLIENT_ID) || p.clientId.length === 0) return 'clientId'
+  if (VALID_DAYS.indexOf(p.day) === -1) return 'day'
+  if (!isNumberIn(p.score, 0, 100)) return 'score'
+  if (!isTextUpTo(p.level, MAX_SHORT_TEXT)) return 'level'
+  if (!isTextUpTo(p.school, MAX_SHORT_TEXT)) return 'school'
+  if (!isTextUpTo(p.gender, MAX_SHORT_TEXT)) return 'gender'
+  if (!(p.grade === '' || ['10', '11', '12'].indexOf(p.grade) !== -1)) return 'grade'
+  const bars = ['focus', 'patience', 'switchUrge', 'phone']
+  for (let i = 0; i < bars.length; i++) {
+    const v = p[bars[i]]
+    if (v !== null && v !== undefined && !isNumberIn(v, 0, 100)) return bars[i]
+  }
+  if (!isTextUpTo(p.reasons, MAX_LONG_TEXT)) return 'reasons'
+  if (!isTextUpTo(p.plan, MAX_LONG_TEXT)) return 'plan'
+  if (p.timestamp !== undefined && !isTextUpTo(p.timestamp, 40)) return 'timestamp'
+  return ''
+}
+
+// Giới hạn số dòng mỗi clientId mỗi giờ. Gọi khi đang giữ khóa.
+function overRateLimit(clientId) {
+  const cache = CacheService.getScriptCache()
+  const key = 'rl:' + clientId
+  const count = Number(cache.get(key)) || 0
+  if (count >= MAX_ROWS_PER_HOUR) return true
+  cache.put(key, String(count + 1), RATE_WINDOW_SECONDS)
+  return false
+}
 
 function doPost(e) {
+  let payload
+  try {
+    payload = JSON.parse(e && e.postData ? e.postData.contents : '')
+  } catch (err) {
+    return jsonOut({ ok: false, error: 'invalid_json' })
+  }
+
+  const problem = validatePayload(payload)
+  if (problem) return jsonOut({ ok: false, error: 'invalid_' + problem })
+
   const lock = LockService.getScriptLock()
+  let locked = false
   try {
     lock.waitLock(LOCK_TIMEOUT_MS)
+    locked = true
 
-    const payload = JSON.parse(e.postData.contents)
+    if (overRateLimit(payload.clientId)) {
+      return jsonOut({ ok: false, error: 'rate_limited' })
+    }
+
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet()
 
     // Trang tính trống: ghi dòng tiêu đề trước.
@@ -36,20 +102,16 @@ function doPost(e) {
     }
 
     const row = HEADERS.map(function (key) {
-      const value = payload ? payload[key] : null
+      const value = payload[key]
       return value === undefined || value === null ? '' : value
     })
     sheet.appendRow(row)
 
-    return ContentService.createTextOutput('ok')
+    return jsonOut({ ok: true })
   } catch (err) {
-    return ContentService.createTextOutput('error')
+    return jsonOut({ ok: false, error: 'server_error' })
   } finally {
-    try {
-      lock.releaseLock()
-    } catch (err) {
-      // Không làm gì thêm nếu khóa chưa được giữ.
-    }
+    if (locked) lock.releaseLock()
   }
 }
 

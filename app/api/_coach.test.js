@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import handler, { createRateLimiter, sanitizeContext, sanitizeMessages, sanitizeImage, contextText } from './coach.js'
+import handler, { createRateLimiter, getProviders, sanitizeClientId, sanitizeContext, sanitizeMessages, sanitizeImage, contextText } from './coach.js'
 
 function call(req) {
   const out = { code: 200, body: null, headers: {}, writes: [], ended: false }
@@ -56,7 +56,7 @@ describe('sanitizeImage', () => {
 describe('createRateLimiter', () => {
   it('limits per IP and expires with the clock', () => {
     let t = 0
-    const l = createRateLimiter({ now: () => t, ipMax: 2, ipWindowMs: 1000 })
+    const l = createRateLimiter({ now: () => t, clientMax: 2, windowMs: 1000 })
     expect([l.allow('a'), l.allow('a'), l.allow('a'), l.allow('b')]).toEqual([true, true, false, true])
     t = 1000
     expect(l.allow('a')).toBe(true)
@@ -88,7 +88,7 @@ describe('handler', () => {
     const f = vi.fn(); vi.stubGlobal('fetch', f)
     const l = lim(false)
     expect(await run(user('chào'), l)).toMatchObject({ code: 429, body: { error: 'rate_limited' } })
-    expect(l.allow).toHaveBeenCalledWith('1.2.3.4')
+    expect(l.allow).toHaveBeenCalledWith('1.2.3.4', null)
     expect(f).not.toHaveBeenCalled()
   })
   it('crisis bypasses the limiter', async () => {
@@ -206,5 +206,72 @@ describe('handler', () => {
     vi.stubGlobal('fetch', f)
     await call({ method: 'POST', body: { image: 'data:text/html;base64,AAAA', messages: [{ role: 'user', content: 'ba' }] } })
     expect(JSON.parse(f.mock.calls[0][1].body).messages[2].content).toBe('ba')
+  })
+  describe('providers', () => {
+    const body = { messages: [{ role: 'user', content: 'chào' }] }
+    const go = (env) => {
+      Object.assign(process.env, { COACH_API_URL: '', COACH_MODEL: '', COACH_FALLBACK_API_URL: '', COACH_FALLBACK_API_KEY: '', COACH_FALLBACK_MODEL: '', DEEPSEEK_API_KEY: 'k' }, env)
+      return run({ method: 'POST', headers: {}, body }, lim(true))
+    }
+    it('uses env-configured primary url and model', async () => {
+      const f = vi.fn().mockImplementation(async () => okStream('hi')); vi.stubGlobal('fetch', f)
+      await go({ COACH_API_URL: 'https://p.example/v1/chat', COACH_MODEL: 'm1' })
+      expect(f.mock.calls[0][0]).toBe('https://p.example/v1/chat')
+      expect(JSON.parse(f.mock.calls[0][1].body).model).toBe('m1')
+    })
+    it('defaults to DeepSeek when unset', () => {
+      expect(getProviders({ DEEPSEEK_API_KEY: 'k' })).toEqual([{ url: 'https://api.deepseek.com/chat/completions', key: 'k', model: 'deepseek-chat' }])
+    })
+    it('falls back once when primary fails', async () => {
+      const f = vi.fn().mockResolvedValueOnce({ ok: false, status: 500 }).mockImplementation(async () => okStream('từ dự phòng'))
+      vi.stubGlobal('fetch', f)
+      const r = await go({ COACH_FALLBACK_API_URL: 'https://fb.example/chat', COACH_FALLBACK_API_KEY: 'k2', COACH_FALLBACK_MODEL: 'm2' })
+      expect(r.writes.join('')).toBe('từ dự phòng')
+      expect(f).toHaveBeenCalledTimes(2)
+      expect(f.mock.calls[1][0]).toBe('https://fb.example/chat')
+      expect(f.mock.calls[1][1].headers.Authorization).toBe('Bearer k2')
+      expect(JSON.parse(f.mock.calls[1][1].body).model).toBe('m2')
+    })
+    it('falls back when primary throws; 503 if both fail', async () => {
+      const f = vi.fn().mockRejectedValue(new Error('x')); vi.stubGlobal('fetch', f)
+      const r = await go({ COACH_FALLBACK_API_URL: 'https://fb.example/chat', COACH_FALLBACK_API_KEY: 'k2', COACH_FALLBACK_MODEL: 'm2' })
+      expect(r).toMatchObject({ code: 503, body: { error: 'unavailable' } })
+      expect(f).toHaveBeenCalledTimes(2)
+    })
+    it('does not call fallback when primary succeeds', async () => {
+      const f = vi.fn().mockImplementation(async () => okStream()); vi.stubGlobal('fetch', f)
+      await go({ COACH_FALLBACK_API_URL: 'https://fb.example/chat', COACH_FALLBACK_API_KEY: 'k2', COACH_FALLBACK_MODEL: 'm2' })
+      expect(f).toHaveBeenCalledTimes(1)
+    })
+  })
+  it('passes a validated clientId to the limiter, null when malformed', async () => {
+    process.env.DEEPSEEK_API_KEY = 'k'
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => okStream()))
+    const l = lim(true)
+    await run({ method: 'POST', headers: { 'x-forwarded-for': '9.9.9.9' }, body: { clientId: 'abcd1234-ef', messages: [{ role: 'user', content: 'a' }] } }, l)
+    expect(l.allow).toHaveBeenLastCalledWith('9.9.9.9', 'abcd1234-ef')
+    await run({ method: 'POST', headers: { 'x-forwarded-for': '9.9.9.9' }, body: { clientId: '<script>', messages: [{ role: 'user', content: 'a' }] } }, l)
+    expect(l.allow).toHaveBeenLastCalledWith('9.9.9.9', null)
+  })
+})
+
+describe('sanitizeClientId', () => {
+  it('accepts uuid-like, rejects others', () => {
+    expect(sanitizeClientId('3f2a9c1e-1111-4222-8333-444455556666')).not.toBeNull()
+    for (const bad of [undefined, 5, 'short', 'a'.repeat(65), 'has space 123', 'x/../etc12345']) expect(sanitizeClientId(bad)).toBeNull()
+  })
+})
+
+describe('createRateLimiter per-client', () => {
+  it('students on one IP get separate quotas; IP ceiling is a backstop', () => {
+    const l = createRateLimiter({ clientMax: 2, ipMax: 5, globalMax: 1e9 })
+    expect([l.allow('ip', 'a'), l.allow('ip', 'a'), l.allow('ip', 'a')]).toEqual([true, true, false])
+    expect([l.allow('ip', 'b'), l.allow('ip', 'b')]).toEqual([true, true]) // ip count now 4
+    expect(l.allow('ip', 'c')).toBe(true) // 5
+    expect(l.allow('ip', 'd')).toBe(false) // ip ceiling
+  })
+  it('missing client id falls back to IP-only with the client limit', () => {
+    const l = createRateLimiter({ clientMax: 2, ipMax: 100, globalMax: 1e9 })
+    expect([l.allow('ip'), l.allow('ip'), l.allow('ip')]).toEqual([true, true, false])
   })
 })

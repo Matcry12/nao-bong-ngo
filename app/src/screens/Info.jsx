@@ -3,7 +3,7 @@ import Button from '../components/Button.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
 import { SCHOOLS, info as c } from '../content.js'
 
-export default function Info({ initial, settings, onDone, onSkip, onClose }) {
+export default function Info({ code, initial, settings, onDone, onSkip, onClose }) {
   const [school, setSchool] = useState(initial?.info?.school ?? '')
   const [grade, setGrade] = useState(initial?.info?.grade ?? '')
   const [gender, setGender] = useState(initial?.info?.gender ?? '')
@@ -46,6 +46,7 @@ export default function Info({ initial, settings, onDone, onSkip, onClose }) {
             <span className="small" style={{ display: 'block', textAlign: 'left', marginTop: 4 }}>{c.consentNote}</span>
           </span>
         </label>
+        {consent && code && <p className="small" style={{ textAlign: 'left' }}>{c.codeNote(code)}</p>}
       </div>
       <div className="screen__foot screen__foot--line" style={{ gap: 8 }}>
         <Button onClick={() => onDone({ consent, info: { school, grade, gender } })}>{settings ? c.save : c.next}</Button>
