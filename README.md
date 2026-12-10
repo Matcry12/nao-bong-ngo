@@ -18,6 +18,7 @@ docs/
   specs/              Đặc tả, yêu cầu thiết kế, công nghệ
   design/             Canvas thiết kế (*.dc.html) + mockup/ bản nháp cũ
   handout/            Tài liệu phát tay (HTML + PDF)
+materials/            (chỉ local, gitignore) báo cáo, poster, dữ liệu khảo sát, ảnh
 ```
 
 ## Chạy
