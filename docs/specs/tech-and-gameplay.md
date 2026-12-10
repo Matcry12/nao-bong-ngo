@@ -1,6 +1,6 @@
 # Tech stack & Gameplay — "Não bỏng ngô"
 
-Related: [spec.md](spec.md) · [design-requirements.md](design-requirements.md) · mockup [ui-draft-v2.pdf](mockup/ui-draft-v2.pdf)
+Related: [spec.md](spec.md) · [design-requirements.md](design-requirements.md) · mockup [ui-draft-v2.pdf](../design/mockup/ui-draft-v2.pdf)
 
 ---
 

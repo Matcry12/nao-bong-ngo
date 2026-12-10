@@ -26,6 +26,7 @@ Anything left out is listed below.
 - `Tokens.dc.html`
 - `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
 - `_runtime/` — what runs the pages in a browser; not part of the design
+- `mockup/` — early static UI drafts (HTML/PDF) made before the canvas
 
 ## Viewing
 
