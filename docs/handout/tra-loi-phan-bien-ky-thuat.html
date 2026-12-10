@@ -76,17 +76,26 @@ section.q h2{margin-bottom:2mm;font-size:18pt}
 .st-yes{background:#EAF7F0;color:#2E9159;border:1.5px solid var(--ok)}
 .st-part{background:#FFF3DC;color:#B56A00;border:1.5px solid var(--p)}
 .st-no{background:#FDECEA;color:#C23B34;border:1.5px solid var(--bad)}
-.concept,.real,.say,.todo{border-radius:14px;padding:2.4mm 4mm;margin:2mm 0;break-inside:avoid}
-.concept h4,.real h4,.say h4,.todo h4{margin:0 0 1mm;font-size:10pt;font-weight:800;text-transform:none}
-.concept p,.say p,.todo p{margin:0 0 1.5mm;font-size:10pt}
-.concept{background:#EAF1FF;border:2px solid #C9DBFF}
-.concept h4{color:#2A66D8}
+.concept,.vd,.chot,.real,.say,.todo{border-radius:14px;padding:2.4mm 4mm;margin:2mm 0;break-inside:avoid}
+.concept h4,.vd h4,.real h4,.say h4,.todo h4{margin:0 0 1mm;font-size:10pt;font-weight:800;text-transform:none}
+.concept p,.vd p,.say p,.todo p{margin:0 0 1.5mm;font-size:10pt}
+.concept,.vd{background:#EAF1FF;border:2px solid #C9DBFF}
+.concept h4,.vd h4{color:#2A66D8}
+.chot{background:var(--soft);border:0;border-left:5px solid var(--p);border-radius:0 14px 14px 0;font-weight:800;font-size:11pt;line-height:1.45;padding:2.6mm 4mm;margin:1.5mm 0 2mm;break-inside:avoid}
+.chot h4{margin:0 0 .8mm;font-size:9pt;color:var(--lip)}
+.chot p{margin:0;font-size:11pt}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:4mm 0}
+.four .card{text-align:center;padding:3mm}
+.four .big{font-size:12pt;font-weight:800;color:var(--lip)}
+.four .card p{font-size:9.5pt}
 .real{background:#fff;border:2px solid var(--line)}
 .real h4{color:var(--lip)}
 .say{background:#EAF7F0;border:2px solid #BFE5CF}
 .say h4{color:#2E9159}
 .todo{background:#FFF;border:2px dashed var(--bad);margin:2.5mm 0}
 .todo h4{color:#C23B34}
+.real{break-inside:auto}
+.real li{break-inside:avoid}
 .real ul,.todo ul{margin:0;padding-left:5mm}
 .real li,.todo li{margin-bottom:1mm}
 .note.small{font-size:9.5pt}
@@ -101,7 +110,7 @@ table.mini th,table.fill th,table.sum th,table.gl th{padding:1.6mm 2.5mm;font-si
 table.mini td,table.fill td,table.sum td,table.gl td{padding:1.4mm 2.5mm;vertical-align:top}
 table.mini td:first-child,table.gl td:first-child,table.sum td:first-child{width:auto}
 table.gl td:first-child{width:36%}
-table.fill td{height:8mm;width:auto}
+table.fill td{height:6mm;width:auto}
 table.fill{margin-top:1.5mm}
 table.sum td:first-child{width:12mm;font-weight:800}
 table.sum td.y{color:#2E9159;font-weight:800}
@@ -112,7 +121,7 @@ table.sum td.n{color:#C23B34;font-weight:800}
 .three .big{font-size:13pt}
 section.q{margin-top:7mm}
 section.q h2,.qtext,.goodtip,.st{break-after:avoid}
-.concept{break-before:avoid}
+.concept,.vd{break-before:avoid}
 section.q.pb{margin-top:0}
 figure{margin:0;break-inside:avoid}
 .qh{break-inside:avoid;break-after:avoid}
@@ -182,21 +191,22 @@ section.q.pb{margin-top:0}
 <div class="cover">
 <svg width="150" height="150"><use href="#m-talk"/></svg>
 <h1>Trả lời phản biện<br><span>kỹ thuật</span> về website Focus 360</h1>
-<div class="sub">10 câu hỏi của giám khảo, giải thích từ đầu, cho học sinh chưa học lập trình</div>
+<div class="sub">10 câu hỏi của giám khảo, trả lời bằng lời nói thường ngày</div>
 <div class="bar"></div>
-<p class="covnote">Đi kèm tài liệu "Hiểu công nghệ của game Não bỏng ngô".<br>Mục tiêu: hiểu để tự nói bằng lời của mình, không học thuộc.</p>
+<p class="covnote">Đi kèm tài liệu "Hiểu công nghệ của game Não bỏng ngô".<br>Mục tiêu: nói được bằng lời của mình, không học thuộc.</p>
 </div>
 
 <section>
 <h2><span class="num">0</span>Đọc tài liệu này thế nào?</h2>
-<p>Phần XII của bộ câu hỏi phản biện hỏi về <b>kỹ thuật</b> của website. Giám khảo không cần các em viết code giỏi. Họ muốn biết các em <b>hiểu sản phẩm của chính mình</b> và <b>trung thực</b> về những gì đã làm, chưa làm.</p>
-<div class="three">
-<div class="card"><div class="big">1. Khái niệm</div><p>Mỗi câu bắt đầu bằng một ví dụ đời thường để hiểu ý tưởng.</p></div>
-<div class="card"><div class="big">2. Website mình</div><p>Chỉ đúng tệp, đúng hàm. Các em có thể mở ra và chỉ vào đó.</p></div>
+<p>Phần XII của bộ câu hỏi phản biện hỏi về <b>kỹ thuật</b> của website. Giám khảo không cần các em viết code giỏi. Họ muốn biết các em <b>hiểu sản phẩm của mình</b> và <b>trung thực</b> về điều đã làm và chưa làm.</p>
+<div class="four">
+<div class="card"><div class="big">1. Câu chốt</div><p>Một, hai câu ngắn để nói ngay khi bị hỏi.</p></div>
+<div class="card"><div class="big">2. Ví dụ dễ hiểu</div><p>Một so sánh đời thường để hiểu ý tưởng.</p></div>
 <div class="card"><div class="big">3. Nói 30 giây</div><p>Câu mẫu để luyện nói. Hãy đổi sang lời của các em.</p></div>
+<div class="card"><div class="big">4. Chỉ vào code</div><p>Tệp, hàm, số dòng. Mở ra chỉ khi thầy cô hỏi.</p></div>
 </div>
-<div class="todo"><b>Giới hạn còn lại.</b> Khung đỏ nét đứt như thế này là điều nhóm <b>chưa làm hoặc làm chưa trọn</b>. Tài liệu không bịa số liệu. Nếu giám khảo hỏi đúng chỗ đó, hãy nói thật "đây là giới hạn của chúng em, và hướng cải thiện là...". Nói thật được điểm tốt hơn nói quá.</div>
-<div class="note"><b>Cách tài liệu được kiểm chứng:</b> mọi điều ghi là "đã làm" đều dựa trên đọc mã nguồn thật trong thư mục <code>app/</code> (có ghi tên tệp và số dòng). Ngày kiểm tra: chạy <code>npm test</code> cho kết quả <b>225 bài kiểm tra đạt trong 8 tệp</b>, và <code>vite build</code> thành công.</div>
+<div class="todo"><b>Giới hạn còn lại.</b> Khung đỏ nét đứt như thế này là điều nhóm <b>chưa làm hoặc làm chưa trọn</b>. Nếu thầy cô hỏi đúng chỗ đó, hãy nói thật: "đây là giới hạn của chúng em, và hướng cải thiện là...". Nói thật được điểm tốt hơn nói quá.</div>
+<div class="note"><b>Cách tài liệu được kiểm chứng:</b> mọi điều ghi là "đã làm" đều dựa trên mã nguồn thật trong thư mục <code>app/</code> (có tên tệp và số dòng). Ngày kiểm tra: chạy <code>npm test</code> cho kết quả <b>225 bài kiểm tra đạt trong 8 tệp</b>, và <code>vite build</code> thành công.</div>
 
 <h3 style="margin:5mm 0 2mm">Bức tranh toàn cảnh: 4 nơi dữ liệu đi qua</h3>
 <svg class="dg" viewBox="0 0 700 285" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B6B6B"/></marker></defs><rect x="10" y="55" width="200" height="110" rx="10" fill="#EAF1FF" stroke="#3A86FF" stroke-width="2"/><text x="110.0" y="90.2" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Trình duyệt</text><text x="110.0" y="106.4" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">(điện thoại học sinh)</text><text x="110.0" y="122.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">Game, tính điểm, sổ nhớ</text><text x="110.0" y="138.9" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">localStorage</text><rect x="260" y="55" width="200" height="110" rx="10" fill="#FFF3DC" stroke="#E07F00" stroke-width="2"/><text x="360.0" y="90.2" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Máy chủ của nhóm</text><text x="360.0" y="106.4" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">(Vercel)</text><text x="360.0" y="122.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">hàm /api/coach</text><text x="360.0" y="138.9" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">giữ API key bí mật</text><rect x="510" y="10" width="180" height="90" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="2"/><text x="600.0" y="43.3" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Dịch vụ AI</text><text x="600.0" y="59.5" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">(DeepSeek)</text><text x="600.0" y="75.8" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">soạn lời của Hạt Bắp</text><rect x="510" y="170" width="180" height="100" rx="10" fill="#EAF7F0" stroke="#3CB371" stroke-width="2"/><text x="600.0" y="200.2" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Google Sheet</text><text x="600.0" y="216.4" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">+ Apps Script</text><text x="600.0" y="232.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">hòm thư nghiên cứu</text><text x="600.0" y="248.9" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">(chỉ khi đồng ý)</text><path d="M210 95 L260 95" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a1)"/><text x="235" y="87" text-anchor="middle" font-size="11" font-weight="800" fill="#6B6B6B">hỏi</text><path d="M460 80 L485 80 L485 55 L510 55" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a1)"/><text x="486" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#6B6B6B">có key</text><path d="M110 165 L110 225 L510 225" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a1)"/><text x="310" y="217" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6B6B6B">gửi con số kết quả ẩn danh</text><text x="110" y="190" text-anchor="middle" font-size="11" font-weight="800" fill="#3A86FF">Ai cũng xem được mã ở đây</text><text x="360" y="190" text-anchor="middle" font-size="11" font-weight="800" fill="#E07F00">Chỉ nhóm xem được</text><text x="110" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#3A86FF">PHÍA NGƯỜI DÙNG</text><text x="360" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#E07F00">PHÍA NHÓM (KÍN)</text></svg>
@@ -205,22 +215,23 @@ section.q.pb{margin-top:0}
 
 <section class="pb">
 <h2><span class="num">0</span>Từ điển nhỏ: các từ sẽ gặp</h2>
-<p>Mỗi từ được giải thích một lần ở đây, rồi nhắc lại ngắn ở từng câu hỏi.</p>
+<p>Mỗi từ được giải thích một lần ở đây.</p>
 <table class="gl">
 <tr><th>Từ</th><th>Hiểu bằng đời thường</th></tr>
-<tr><td><b>Trình duyệt</b> (browser)</td><td>Ứng dụng mở trang web trên điện thoại (Chrome, Safari...). Mọi mã mà trình duyệt tải về, người dùng đều xem được.</td></tr>
-<tr><td><b>Máy chủ</b> (server)</td><td>Máy tính của nhà cung cấp, chạy mã của nhóm ở xa. Người dùng không xem được bên trong. Nhóm dùng Vercel.</td></tr>
-<tr><td><b>API</b> và <b>API key</b></td><td>API là "cửa sổ phục vụ" để chương trình này nhờ chương trình khác. API key là chìa khóa của cửa sổ đó, ai có key thì dùng (và tính tiền) bằng tên chủ key.</td></tr>
-<tr><td><b>Biến môi trường</b> (environment variable)</td><td>Ô cài đặt bí mật nằm ngoài mã, trong bảng điều khiển Vercel. Mã chỉ ghi tên ô, không ghi giá trị.</td></tr>
-<tr><td><b>Máy chủ trung gian</b> (proxy)</td><td>Lễ tân: khách nhờ lễ tân, lễ tân cầm chìa khóa đi làm hộ.</td></tr>
-<tr><td><b>localStorage</b></td><td>Cuốn sổ nhỏ trong trình duyệt của từng người. Chỉ máy đó đọc được.</td></tr>
-<tr><td><b>Kiểm tra đầu vào</b> (validation)</td><td>Bảo vệ cổng soát vé: dữ liệu sai dạng, quá dài, thiếu thì không cho vào.</td></tr>
-<tr><td><b>Giới hạn tần suất</b> (rate limit)</td><td>Phát số thứ tự: mỗi người chỉ được gọi một số lần trong một khoảng thời gian.</td></tr>
-<tr><td><b>Git, commit</b></td><td>Lịch sử "điểm lưu game" của mã nguồn. Mỗi commit là một điểm lưu, quay lại được.</td></tr>
-<tr><td><b>Triển khai</b> (deploy), <b>quay về bản cũ</b> (rollback)</td><td>Đưa bản mã lên mạng cho mọi người dùng. Rollback là bấm "tải lại điểm lưu cũ" khi bản mới lỗi.</td></tr>
-<tr><td><b>Dự phòng</b> (fallback)</td><td>Phương án B tự chạy khi phương án A hỏng. Ở đây: câu trả lời soạn sẵn khi AI không trả lời.</td></tr>
-<tr><td><b>PWA</b> và service worker</td><td>Trang web biết "tự cất file vào tủ" để mở lại được khi mất mạng.</td></tr>
-<tr><td><b>Độ trễ</b> (latency), <b>tải</b> (load)</td><td>Độ trễ: chờ bao lâu thì có trả lời. Tải: bao nhiêu người dùng cùng lúc.</td></tr>
+<tr><td><b>Trình duyệt</b> (browser)</td><td>Ứng dụng mở trang web trên điện thoại, như Chrome, Safari. Ai cũng xem được mã mà trình duyệt tải về.</td></tr>
+<tr><td><b>Máy chủ</b> (server)</td><td>Máy tính ở xa chạy mã của nhóm. Người dùng không xem được bên trong. Nhóm dùng Vercel.</td></tr>
+<tr><td><b>API</b> và <b>API key</b></td><td>API là "cửa sổ phục vụ" để chương trình này nhờ chương trình khác. API key là chìa khóa của cửa sổ đó. Ai có key thì dùng, và tiền tính cho chủ key.</td></tr>
+<tr><td><b>Biến môi trường</b></td><td>Ô cài đặt bí mật nằm ngoài mã, trong bảng điều khiển Vercel. Mã chỉ ghi tên ô, không ghi giá trị.</td></tr>
+<tr><td><b>Máy chủ trung gian</b> (proxy)</td><td>Lễ tân. Khách nhờ lễ tân, lễ tân cầm chìa khóa đi làm hộ.</td></tr>
+<tr><td><b>localStorage</b></td><td>Cuốn sổ nhỏ trong trình duyệt của mỗi người. Chỉ máy đó đọc được.</td></tr>
+<tr><td><b>Kiểm tra đầu vào</b> (validation)</td><td>Bảo vệ soát vé. Dữ liệu sai dạng, quá dài, thiếu thì không cho vào.</td></tr>
+<tr><td><b>Giới hạn tần suất</b> (rate limit)</td><td>Phát số thứ tự. Mỗi người chỉ được gọi một số lần trong một khoảng thời gian.</td></tr>
+<tr><td><b>Git, commit</b></td><td>Lịch sử các "điểm lưu game" của mã nguồn. Mỗi commit là một điểm lưu, quay lại được.</td></tr>
+<tr><td><b>Triển khai</b> (deploy), <b>quay về bản cũ</b> (rollback)</td><td>Triển khai là đưa mã lên mạng cho mọi người dùng. Quay về bản cũ là tải lại điểm lưu cũ khi bản mới lỗi.</td></tr>
+<tr><td><b>Dự phòng</b> (fallback)</td><td>Phương án B tự chạy khi phương án A hỏng. Ở đây là câu soạn sẵn khi AI không trả lời.</td></tr>
+<tr><td><b>PWA</b> và service worker</td><td>Trang web tự cất tệp vào tủ để mở lại được khi mất mạng.</td></tr>
+<tr><td><b>Độ trễ</b> (latency), <b>tải</b> (load)</td><td>Độ trễ là chờ bao lâu thì có trả lời. Tải là bao nhiêu người dùng cùng lúc.</td></tr>
+<tr><td><b>TTFB</b>, <b>FCP</b></td><td>TTFB là chờ bao lâu thì có chữ đầu tiên. FCP là lúc trang hiện nội dung đầu tiên.</td></tr>
 </table>
 </section>
 
@@ -232,25 +243,25 @@ section.q.pb{margin-top:0}
 <div class="goodtip">Dấu hiệu câu trả lời tốt: Chỉ đúng vị trí mã, giải thích được luồng dữ liệu và logic tính điểm.</div>
 <span class="st st-yes">Đã làm</span>
 
-<div class="concept"><h4>Khái niệm cần biết</h4>
-<p><b>Phía trình duyệt</b> là việc làm ngay trên điện thoại học sinh. <b>Phía máy chủ</b> là việc làm trên máy tính ở xa. Giống như bài kiểm tra: học sinh tự chấm ngay tại bàn, hay nộp bài cho thầy chấm ở phòng giáo viên?</p></div>
+<div class="chot"><h4>Câu chốt</h4><p>Điểm được tính ngay trên điện thoại học sinh, trong tệp scoring.js. Máy chủ không chấm điểm.</p></div>
+<div class="vd"><h4>Ví dụ dễ hiểu</h4><p>Giống tự chấm trắc nghiệm bằng đáp án cuối sách: chấm ngay tại bàn, không phải nộp cho thầy.</p></div>
 </div>
 
-<div class="real"><h4>Website của mình làm thế nào</h4>
+<div class="real"><h4>Chỉ vào code (khi bị hỏi)</h4>
 <ul>
-<li><b>Tệp tính điểm:</b> <code>app/src/lib/scoring.js</code>. Mỗi trò chơi có một hàm: <code>readGameRisk</code> (dòng 131), <code>patienceRisk</code> (138), <code>skipRisk</code> (142), <code>phoneDownRisk</code> (147); hàm tự đánh giá <code>selfReportScore</code> (151).</li>
-<li><b>Công thức tổng:</b> <code>totalScore</code> (dòng 157) = 0,6 × trung bình 4 trò + 0,4 × tự đánh giá, làm tròn. <code>levelFor</code> (170) chia mức: dưới 40 Thấp, 40-69 Trung bình, từ 70 Cao.</li>
-<li><b>Nơi gọi:</b> hàm <code>results()</code> trong <code>app/src/App.jsx</code> (dòng 34-44) gom số liệu rồi gọi các hàm trên.</li>
-<li><b>Chạy ở đâu:</b> hoàn toàn <b>trong trình duyệt</b>. Thư mục <code>app/api/</code> (phần máy chủ) chỉ có <code>coach.js</code> cho trợ lý AI và không gọi mã tính điểm nào.</li>
-<li>Máy chủ chỉ nhìn thấy <b>con số kết quả</b> (điểm, 4 thanh), không thấy từng câu trả lời của học sinh.</li>
-<li><b>Có kiểm thử:</b> <code>scoring.test.js</code> có 69 bài kiểm tra, ví dụ chạm 2 lần ở trò đặt điện thoại thì nguy cơ luôn là 50.</li>
+<li><code>app/src/lib/scoring.js</code>: <code>readGameRisk</code> dòng 131, <code>patienceRisk</code> 138, <code>skipRisk</code> 142, <code>phoneDownRisk</code> 147, <code>selfReportScore</code> 151.</li>
+<li><code>totalScore</code> dòng 157 = 0,6 × trung bình 4 trò + 0,4 × tự đánh giá, làm tròn. <code>levelFor</code> dòng 170: dưới 40 Thấp, 40-69 Trung bình, từ 70 Cao.</li>
+<li><code>app/src/App.jsx</code>: hàm <code>results()</code> dòng 34-44 gom số liệu rồi gọi các hàm trên.</li>
+<li>Chạy hoàn toàn trong trình duyệt. <code>app/api/</code> chỉ có <code>coach.js</code> cho AI, không gọi mã tính điểm.</li>
+<li>Máy chủ chỉ thấy con số kết quả (điểm, 4 thanh), không thấy từng câu trả lời.</li>
+<li><code>scoring.test.js</code>: 69 bài kiểm thử. Ví dụ: chạm 2 lần ở trò đặt điện thoại thì nguy cơ luôn là 50.</li>
 </ul></div>
 <figure><svg class="dg" viewBox="0 0 700 345" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B6B6B"/></marker></defs><rect x="5" y="5" width="690" height="255" rx="14" fill="none" stroke="#3A86FF" stroke-width="2" stroke-dasharray="7 5"/><text x="17" y="23" text-anchor="start" font-size="12" font-weight="800" fill="#3A86FF">TRONG TRÌNH DUYỆT (điện thoại của học sinh)</text><rect x="12" y="40" width="160" height="100" rx="10" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="2"/><text x="92.0" y="70.2" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">4 trò chơi</text><text x="92.0" y="86.4" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">+ 5 câu tự đánh giá</text><text x="92.0" y="102.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">ghi số lần chạm,</text><text x="92.0" y="118.9" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">đáp sai, giây xem</text><rect x="200" y="40" width="135" height="100" rx="10" fill="#FFF3DC" stroke="#E07F00" stroke-width="2"/><text x="267.5" y="70.2" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">App.jsx</text><text x="267.5" y="86.4" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">hàm results()</text><text x="267.5" y="102.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">gom số liệu,</text><text x="267.5" y="118.9" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">gọi scoring.js</text><rect x="363" y="40" width="165" height="100" rx="10" fill="#FFF3DC" stroke="#E07F00" stroke-width="2"/><text x="445.5" y="70.2" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">scoring.js</text><text x="445.5" y="86.4" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">các hàm *Risk</text><text x="445.5" y="102.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">selfReportScore</text><text x="445.5" y="118.9" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">totalScore</text><rect x="556" y="40" width="134" height="100" rx="10" fill="#EAF7F0" stroke="#3CB371" stroke-width="2"/><text x="623.0" y="70.2" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Điểm tổng</text><text x="623.0" y="86.4" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">+ 4 thanh</text><text x="623.0" y="102.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">rồi lưu điểm</text><text x="623.0" y="118.9" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">Ngày 1 vào máy</text><path d="M172 90 L200 90" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a2)"/><path d="M335 90 L363 90" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a2)"/><path d="M528 90 L556 90" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a2)"/><rect x="20" y="165" width="660" height="75" rx="10" fill="#FFF8EC" stroke="#E07F00" stroke-width="2"/><text x="350.0" y="198.7" text-anchor="middle" font-size="14" font-weight="800" fill="#3D3D3D">Điểm = 0,6 × (trung bình 4 trò chơi) + 0,4 × (điểm tự đánh giá)</text><text x="350.0" y="216.2" text-anchor="middle" font-size="13" font-weight="600" fill="#3D3D3D">Dưới 40: Thấp.  40 đến 69: Trung bình.  Từ 70: Cao.  (levelFor)</text><rect x="520" y="288" width="170" height="50" rx="10" fill="#EAF7F0" stroke="#3CB371" stroke-width="2"/><text x="605.0" y="309.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Google Sheet</text><text x="605.0" y="325.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">nhận con số điểm</text><path d="M623 140 L623 288" fill="none" stroke="#6B6B6B" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#a2)"/><text x="655" y="215" text-anchor="middle" font-size="10" font-weight="800" fill="#6B6B6B"></text><text x="615" y="272" text-anchor="end" font-size="11" font-weight="800" fill="#6B6B6B">chỉ khi đồng ý</text><rect x="20" y="288" width="440" height="50" rx="10" fill="#FDECEA" stroke="#F25C54" stroke-width="2"/><text x="240.0" y="309.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Máy chủ KHÔNG tham gia tính điểm</text><text x="240.0" y="325.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">Trong thư mục api/ không có mã tính điểm nào</text></svg>
 <p class="cap">Hình 1. Dòng dữ liệu tính điểm. Tất cả nằm trong khung xanh (trình duyệt).</p></figure>
 
-<div class="say"><h4>Câu trả lời mẫu (30 giây)</h4>
-<p>"Phần tính điểm nằm trong tệp <b>scoring.js</b>. Mỗi trò chơi có một hàm tính nguy cơ, rồi hàm totalScore ghép lại: 60% từ bốn trò chơi và 40% từ phần tự đánh giá. Công thức chạy <b>ngay trong trình duyệt</b> của học sinh, máy chủ không tham gia. Vì vậy chúng em coi đây là công cụ tự đánh giá để học sinh hiểu mình, không phải bài thi có xếp hạng."</p></div>
-<div class="note small"><b>Giám khảo có thể hỏi tiếp:</b> "Chạy ở trình duyệt thì người dùng sửa được điểm?" Đúng vậy, và chúng em chấp nhận vì không có phần thưởng hay xếp hạng theo điểm. Xem tiếp Câu 87.</div>
+<div class="say"><h4>Nói 30 giây</h4>
+<p>Mời thầy cô xem tệp scoring.js. Mỗi trò chơi có một hàm tính nguy cơ. Hàm totalScore gộp lại: 60% từ trò chơi, 40% từ phần tự đánh giá. Dưới 40 là thấp, 40 đến 69 là trung bình, từ 70 trở lên là cao. Tất cả chạy trên điện thoại. Đây là công cụ để tự hiểu mình, không phải bài thi xếp hạng.</p></div>
+<div class="note small"><b>Nếu hỏi tiếp.</b> "Sửa điểm được không?" Nói: "Dạ được, nhưng sửa thì chỉ tự lừa mình, vì không có giải thưởng hay bảng xếp hạng." Xem tiếp Câu 87.</div>
 </section>
 
 <!-- ============ Q87 ============ -->
@@ -260,33 +271,34 @@ section.q.pb{margin-top:0}
 <div class="qtext">Nếu người dùng sửa dữ liệu gửi từ trình duyệt hoặc gửi yêu cầu API với câu trả lời giả, hệ thống có kiểm tra dữ liệu đầu vào không?</div>
 <div class="goodtip">Dấu hiệu câu trả lời tốt: Có kiểm tra kiểu dữ liệu, miền giá trị, dữ liệu thiếu và xác thực ở phía máy chủ.</div>
 <span class="st st-yes">Đã làm, đã triển khai và thử thật. Còn giới hạn: Sheet không xác thực người gửi</span>
-<div class="concept"><h4>Khái niệm cần biết</h4>
-<p>Mọi thứ gửi từ trình duyệt đều có thể bị sửa, vì người dùng có thể tự gõ lệnh gửi yêu cầu. Nên nơi nhận phải <b>không tin</b> dữ liệu đến, mà <b>kiểm tra như bảo vệ soát vé</b>: đúng kiểu (số hay chữ?), đúng khoảng (0 đến 100?), đủ không, độ dài vừa không. Việc này gọi là <b>kiểm tra đầu vào</b> (validation).</p></div>
+<div class="chot"><h4>Câu chốt</h4><p>Có. Máy chủ AI và Google Sheet đều kiểm tra dữ liệu, dữ liệu sai bị từ chối. Riêng Sheet chưa biết chắc ai là người gửi.</p></div>
+<div class="vd"><h4>Ví dụ dễ hiểu</h4><p>Giống bảo vệ soát vé: không tin ai, cái gì cũng kiểm tra. Đúng loại chưa, đúng khoảng chưa, đủ chưa, có quá dài không.</p></div>
 </div>
 
-<div class="real"><h4>Website của mình làm thế nào</h4>
-<p><b>1. Cổng AI (<code>app/api/coach.js</code>), kiểm tra ở máy chủ:</b></p>
+<div class="real"><h4>Chỉ vào code (khi bị hỏi)</h4>
+<p><b>1. Cổng AI</b> <code>app/api/coach.js</code> (kiểm tra ở máy chủ)</p>
 <ul>
-<li>Chỉ nhận POST, sai trả lỗi 405 (dòng 152). Thiếu tin nhắn trả lỗi 400 (dòng 156).</li>
-<li><code>sanitizeMessages</code> (dòng 13): phải là danh sách, vai trò chỉ "user" hoặc "assistant", nội dung là chữ, cắt còn 500 ký tự, giữ 12 tin cuối.</li>
-<li><code>sanitizeContext</code> (dòng 29): chỉ nhận <b>số hữu hạn</b>, chữ bị cắt, danh sách có số lượng tối đa, trường lạ bị bỏ. <code>sanitizeClientId</code> (dòng 137): mã học sinh phải đúng dạng chữ-số-gạch, dài 8 đến 64 ký tự.</li>
-<li><code>sanitizeImage</code> (dòng 24): chỉ ảnh jpeg, png, webp dạng base64, tối đa 1,6 triệu ký tự.</li>
-<li>Có 39 bài kiểm tra tự động cho phần này (<code>app/api/_coach.test.js</code>). Điểm giả gửi cho AI chỉ làm AI khuyên theo điểm giả của chính người đó.</li>
+<li>Chỉ nhận POST, sai trả 405 (dòng 152). Thiếu tin nhắn trả 400 (dòng 156).</li>
+<li><code>sanitizeMessages</code> dòng 13: danh sách tin, vai trò chỉ "user" hoặc "assistant", nội dung là chữ, cắt 500 ký tự, giữ 12 tin cuối.</li>
+<li><code>sanitizeContext</code> dòng 29: chỉ nhận số hữu hạn, chữ bị cắt, danh sách có tối đa, trường lạ bị bỏ.</li>
+<li><code>sanitizeClientId</code> dòng 137: dạng chữ-số-gạch, dài 8 đến 64 ký tự.</li>
+<li><code>sanitizeImage</code> dòng 24: chỉ jpeg, png, webp dạng base64, tối đa 1,6 triệu ký tự.</li>
+<li>39 bài kiểm thử: <code>app/api/_coach.test.js</code>. Điểm giả gửi cho AI chỉ làm AI khuyên theo điểm giả của chính người đó.</li>
 </ul>
-<p style="margin-top:1.5mm"><b>2. Cổng Google Sheet (<code>app/apps-script/sheet.gs</code>), kiểm tra phía máy chủ Google, đã triển khai:</b></p>
+<p style="margin-top:1.5mm"><b>2. Cổng Google Sheet</b> <code>app/apps-script/sheet.gs</code> (kiểm tra phía Google, đã triển khai)</p>
 <ul>
-<li><code>validatePayload</code> (dòng 46): phải là JSON hợp lệ; có đủ trường bắt buộc; đúng kiểu; <b>ngày</b> chỉ 1, 7 hoặc 21; <b>điểm</b> và 4 thanh từ 0 đến 100 (thanh có thể trống); <b>lớp</b> chỉ trống hoặc 10, 11, 12; chữ có giới hạn độ dài. Sai thì không ghi dòng, trả lỗi dạng JSON.</li>
-<li><code>overRateLimit</code> (dòng 67): mỗi mã ẩn danh tối đa <b>10 dòng mỗi giờ</b> (dùng CacheService, trong lúc giữ khóa LockService để không bị lẫn khi nhiều người gửi cùng lúc).</li>
-<li><b>Đã thử thật trên bản đang chạy (10/12/2026):</b> gửi JSON hỏng thì nhận <code>{"ok":false,"error":"invalid_json"}</code>; gửi ngày 99 thì nhận <code>invalid_day</code>; cả hai trường hợp <b>không có dòng nào được ghi</b> vào Sheet.</li>
+<li><code>validatePayload</code> dòng 46: JSON hợp lệ, đủ trường bắt buộc, đúng kiểu; ngày chỉ 1, 7 hoặc 21; điểm và 4 thanh từ 0 đến 100 (thanh có thể trống); lớp chỉ trống hoặc 10, 11, 12; chữ có giới hạn độ dài. Sai thì không ghi dòng, trả lỗi JSON.</li>
+<li><code>overRateLimit</code> dòng 67: mỗi mã ẩn danh tối đa <b>10 dòng mỗi giờ</b> (CacheService, giữ khóa LockService để không lẫn khi nhiều người gửi cùng lúc).</li>
+<li><b>Đã thử thật trên bản đang chạy (10/12/2026):</b> JSON hỏng nhận <code>{"ok":false,"error":"invalid_json"}</code>; ngày 99 nhận <code>invalid_day</code>. Cả hai <b>không ghi dòng nào</b> vào Sheet.</li>
 </ul></div>
 
 <div class="todo"><h4>Giới hạn còn lại</h4>
 <ul>
-<li>Sheet cài "Anyone" nên <b>không xác thực người gửi</b>. Ai có địa chỉ vẫn có thể gửi dòng <i>hợp lệ nhưng giả</i> (đổi mã ẩn danh để qua giới hạn 10 dòng mỗi giờ). Khi phân tích, nhóm lọc dòng bất thường và ghi rõ trong báo cáo đây là dữ liệu tự khai.</li>
+<li>Sheet cài "Anyone", nên <b>chưa xác thực được người gửi</b>. Ai có địa chỉ vẫn gửi được dòng đúng dạng nhưng giả, bằng cách đổi mã ẩn danh để qua giới hạn 10 dòng mỗi giờ. Khi phân tích, nhóm lọc dòng bất thường và ghi rõ trong báo cáo đây là dữ liệu tự khai.</li>
 </ul></div>
 
-<div class="say"><h4>Câu trả lời mẫu (30 giây)</h4>
-<p>"Có. Mọi yêu cầu tới trợ lý AI đều được máy chủ kiểm tra: đúng kiểu, giới hạn độ dài, bỏ trường lạ, ảnh phải đúng định dạng. Với dữ liệu nghiên cứu, bên Google Sheet chúng em kiểm tra thêm miền giá trị: điểm từ 0 đến 100, ngày 1, 7 hoặc 21, lớp 10 đến 12, và tối đa 10 dòng mỗi mã mỗi giờ. Chúng em đã thử gửi dữ liệu hỏng và ngày 99, đều bị từ chối, không ghi gì. Chúng em biết vẫn không xác thực được người gửi nên sẽ lọc dòng bất thường khi phân tích."</p></div>
+<div class="say"><h4>Nói 30 giây</h4>
+<p>Có ạ. Mọi yêu cầu tới trợ lý AI đều được máy chủ kiểm tra: đúng kiểu, giới hạn độ dài, bỏ trường lạ, ảnh phải đúng định dạng. Với dữ liệu nghiên cứu, Google Sheet kiểm tra thêm: điểm từ 0 đến 100, ngày 1, 7 hoặc 21, lớp 10 đến 12, tối đa 10 dòng mỗi mã mỗi giờ. Chúng em đã thử gửi dữ liệu hỏng và ngày 99: đều bị từ chối, không ghi gì. Chúng em biết chưa xác thực được người gửi, nên sẽ lọc dòng bất thường khi phân tích.</p></div>
 </section>
 <!-- ============ Q88 ============ -->
 <section class="q">
@@ -296,33 +308,33 @@ section.q.pb{margin-top:0}
 <div class="goodtip">Dấu hiệu câu trả lời tốt: Giải thích được biến môi trường, máy chủ trung gian và nguyên tắc không công khai khóa.</div>
 <span class="st st-yes">Đã làm, có thể chứng minh trực tiếp</span>
 
-<div class="concept"><h4>Khái niệm cần biết</h4>
-<p><b>API key</b> là chìa khóa nhà. Nếu dán chìa khóa lên cửa thì ai cũng vào được. Mã chạy trong trình duyệt thì ai cũng xem được, nên <b>key không được để trong đó</b>. Nhóm để key ở <b>biến môi trường</b> trên máy chủ, và trình duyệt chỉ nói chuyện với máy chủ trung gian (lễ tân).</p></div>
+<div class="chot"><h4>Câu chốt</h4><p>Key không nằm trong mã. Key chỉ nằm trên máy chủ Vercel. Điện thoại chỉ nói chuyện với máy chủ của nhóm.</p></div>
+<div class="vd"><h4>Ví dụ dễ hiểu</h4><p>Giống lễ tân giữ chìa khóa két: khách chỉ nhờ lễ tân, không bao giờ cầm chìa khóa. Dán chìa khóa lên cửa thì ai cũng vào được.</p></div>
 </div>
 <figure><svg class="dg" viewBox="0 0 700 255" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B6B6B"/></marker></defs><rect x="10" y="55" width="190" height="120" rx="10" fill="#EAF1FF" stroke="#3A86FF" stroke-width="2"/><text x="105.0" y="95.2" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Trình duyệt</text><text x="105.0" y="111.4" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">KHÔNG có key</text><text x="105.0" y="127.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">Mã gửi về máy học sinh</text><text x="105.0" y="143.9" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">không chứa chữ DEEPSEEK</text><rect x="245" y="55" width="210" height="120" rx="10" fill="#FFF3DC" stroke="#E07F00" stroke-width="2"/><text x="350.0" y="95.2" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Máy chủ trung gian</text><text x="350.0" y="111.4" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">api/coach.js</text><text x="350.0" y="127.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">đọc key từ biến</text><text x="350.0" y="143.9" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">môi trường DEEPSEEK_API_KEY</text><rect x="510" y="55" width="180" height="120" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="2"/><text x="600.0" y="95.2" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Dịch vụ AI</text><text x="600.0" y="111.4" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">DeepSeek</text><text x="600.0" y="127.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">kiểm tra key rồi</text><text x="600.0" y="143.9" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">mới trả lời</text><path d="M200 100 L245 100" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a3)"/><text x="222" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#6B6B6B">câu hỏi</text><path d="M455 100 L510 100" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a3)"/><text x="483" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#F25C54">+ key</text><path d="M510 140 L455 140" fill="none" stroke="#6B6B6B" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#a3)"/><path d="M245 140 L200 140" fill="none" stroke="#6B6B6B" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#a3)"/><text x="222" y="158" text-anchor="middle" font-size="11" font-weight="800" fill="#6B6B6B">trả lời</text><text x="483" y="158" text-anchor="middle" font-size="11" font-weight="800" fill="#6B6B6B">trả lời</text><text x="105" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#3A86FF">CÔNG KHAI</text><text x="350" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#E07F00">KÍN: chỉ nhóm cài đặt</text><rect x="10" y="200" width="680" height="45" rx="10" fill="#FFF8EC" stroke="#E07F00" stroke-width="2"/><text x="350.0" y="227.1" text-anchor="middle" font-size="13" font-weight="600" fill="#3D3D3D">Giống lễ tân: khách không biết mã két, chỉ nhờ lễ tân. Lễ tân mới cầm chìa khóa và mở két.</text></svg>
 <p class="cap">Hình 2. Key chỉ tồn tại ở khung giữa. Trình duyệt chỉ thấy câu hỏi và câu trả lời.</p></figure>
 
-<div class="real"><h4>Website của mình làm thế nào</h4>
+<div class="real"><h4>Chỉ vào code (khi bị hỏi)</h4>
 <ul>
-<li>Key chỉ được đọc ở <code>app/api/coach.js</code>: hàm <code>getProviders</code> (dòng 192-199) lấy <code>process.env.DEEPSEEK_API_KEY</code>, và hàm <code>tryProvider</code> (dòng 207) dùng nó để gọi AI từ máy chủ.</li>
-<li>Trình duyệt chỉ gọi <code>/api/coach</code> (<code>app/src/lib/coach.js</code>, dòng 34). Tên <code>DEEPSEEK</code> <b>không xuất hiện</b> trong <code>app/src/</code> hay <code>index.html</code>.</li>
-<li>Công cụ đóng gói Vite chỉ đưa vào trình duyệt các biến bắt đầu bằng <code>VITE_</code>. Biến key <b>không</b> có tiền tố này nên không bị đóng gói.</li>
-<li>Tệp <code>.gitignore</code> bỏ qua mọi tệp <code>.env*</code>. Chỉ <code>app/.env.example</code> được lưu, và nó chỉ có <b>tên biến</b>, giá trị để trống.</li>
-<li><b>Vì sao địa chỉ Sheet công khai mà key AI thì bí mật?</b> Trên Vercel, <code>VITE_SHEET_URL</code> thuộc loại <b>Config</b> vì trình duyệt phải biết địa chỉ này để gửi kết quả (công khai theo thiết kế; được bảo vệ bằng kiểm tra dữ liệu và giới hạn 10 dòng mỗi giờ, xem Câu 87). <code>DEEPSEEK_API_KEY</code> thuộc loại <b>Secret</b>, chỉ máy chủ đọc được và không bao giờ gửi về trình duyệt.</li>
-<li><b>Kiểm soát chi phí:</b> tài khoản DeepSeek là <b>trả trước</b>, nên số dư chính là trần chi tiêu: hết số dư thì AI dừng, không bị tính thêm.</li>
-<li>Các lần kiểm tra khi viết tài liệu: tìm trong mã nguồn và lịch sử Git không thấy chuỗi nào giống key; sau khi đóng gói (<code>vite build</code>) tìm trong thư mục <code>dist</code> cũng không thấy <code>DEEPSEEK</code>.</li>
+<li>Key chỉ đọc ở <code>app/api/coach.js</code>: <code>getProviders</code> dòng 192-199 lấy <code>process.env.DEEPSEEK_API_KEY</code>; <code>tryProvider</code> dòng 207 dùng nó để gọi AI.</li>
+<li>Trình duyệt chỉ gọi <code>/api/coach</code> (<code>app/src/lib/coach.js</code> dòng 34). Tên <code>DEEPSEEK</code> <b>không xuất hiện</b> trong <code>app/src/</code> hay <code>index.html</code>.</li>
+<li>Vite chỉ đưa vào trình duyệt biến có tiền tố <code>VITE_</code>. Biến key không có tiền tố này.</li>
+<li><code>.gitignore</code> bỏ qua mọi tệp <code>.env*</code>. Chỉ <code>app/.env.example</code> được lưu: có <b>tên biến</b>, giá trị trống.</li>
+<li>Vercel: <code>VITE_SHEET_URL</code> loại <b>Config</b> (công khai theo thiết kế, được bảo vệ bằng kiểm tra dữ liệu và giới hạn 10 dòng mỗi giờ, xem Câu 87). <code>DEEPSEEK_API_KEY</code> loại <b>Secret</b>, chỉ máy chủ đọc được.</li>
+<li>Chi phí: tài khoản DeepSeek <b>trả trước</b>, số dư là trần chi tiêu. Hết số dư thì AI dừng.</li>
+<li>Đã kiểm tra khi viết tài liệu: mã nguồn và lịch sử Git không có chuỗi giống key; sau <code>vite build</code>, thư mục <code>dist</code> không có <code>DEEPSEEK</code>.</li>
 </ul></div>
 
-<div class="note"><b>Cách chứng minh trước giám khảo (3 phút):</b>
+<div class="note"><b>Chứng minh trước thầy cô (3 phút).</b>
 <ol class="steps">
-<li>Mở website, bấm F12 (DevTools), tab <b>Network</b>, hỏi Hạt Bắp một câu. Bấm vào yêu cầu <code>coach</code>: <b>không có</b> dòng Authorization hay key.</li>
-<li>Tab <b>Sources</b>, bấm Ctrl+Shift+F, tìm chữ <code>DEEPSEEK</code> hoặc <code>Bearer</code>: không có kết quả.</li>
-<li>Mở kho GitHub: cho xem <code>.env.example</code> (rỗng) và <code>.gitignore</code>. Mở cài đặt Vercel, cho thấy tên biến nhưng <b>không bấm hiện giá trị</b>.</li>
+<li>Mở website, bấm F12, tab <b>Network</b>, hỏi Hạt Bắp một câu. Bấm yêu cầu <code>coach</code>: không có dòng Authorization hay key.</li>
+<li>Tab <b>Sources</b>, bấm Ctrl+Shift+F, tìm <code>DEEPSEEK</code> hoặc <code>Bearer</code>: không có kết quả.</li>
+<li>Mở kho GitHub, cho xem <code>.env.example</code> (trống) và <code>.gitignore</code>. Mở cài đặt Vercel, cho thấy tên biến, <b>không bấm hiện giá trị</b>.</li>
 </ol></div>
-<div class="note"><b>Nếu nghi ngờ lộ key:</b> tạo key mới ở DeepSeek, đổi trong cài đặt Vercel, xóa key cũ. Không gửi key trong chat, không chụp màn hình.</div>
+<div class="note"><b>Nếu hỏi tiếp.</b> "Lộ key thì sao?" Nói: "Chúng em tạo key mới ở DeepSeek, đổi trong Vercel, xóa key cũ." Không gửi key trong chat, không chụp màn hình.</div>
 
-<div class="say"><h4>Câu trả lời mẫu (30 giây)</h4>
-<p>"Key không nằm trong mã. Nó nằm trong <b>biến môi trường</b> trên Vercel. Website chỉ gọi máy chủ trung gian của chúng em, máy chủ này mới cầm key đi hỏi DeepSeek. Thầy cô có thể mở F12 xem: yêu cầu từ trình duyệt không chứa key, và tìm trong toàn bộ mã tải về cũng không thấy. Kho mã chỉ có tệp mẫu để trống. Tài khoản AI trả trước nên số dư là trần chi phí."</p></div>
+<div class="say"><h4>Nói 30 giây</h4>
+<p>Key không nằm trong mã. Key nằm trong biến môi trường trên Vercel. Website chỉ gọi máy chủ trung gian của chúng em. Máy chủ này mới cầm key đi hỏi DeepSeek. Mời thầy cô mở F12: yêu cầu từ trình duyệt không có key, tìm trong mã tải về cũng không thấy. Kho mã chỉ có tệp mẫu để trống. Tài khoản AI trả trước nên số dư là trần chi phí.</p></div>
 </section>
 
 <!-- ============ Q89 ============ -->
@@ -332,34 +344,34 @@ section.q.pb{margin-top:0}
 <div class="qtext">Website có ghi nhật ký truy cập hoặc lưu câu trả lời của học sinh không? Nếu có, ai được quyền truy cập, lưu trong bao lâu và xóa theo yêu cầu bằng cách nào?</div>
 <div class="goodtip">Dấu hiệu câu trả lời tốt: Nêu rõ dữ liệu thu thập tối thiểu, phân quyền, thời hạn lưu và quy trình xóa.</div>
 <span class="st st-yes">Đã làm</span>
-<div class="concept"><h4>Khái niệm cần biết</h4>
-<p><b>Dữ liệu tối thiểu</b> là chỉ lấy thứ thật cần, giống như chỉ hỏi tên khi cần gọi tên. Ba câu cần trả lời: <b>lấy gì</b>, <b>ai xem được</b>, <b>giữ bao lâu và xóa thế nào</b>.</p></div>
+<div class="chot"><h4>Câu chốt</h4><p>Nhóm chỉ lấy dữ liệu tối thiểu: không tên, không email. Chỉ khi học sinh đồng ý, kết quả ẩn danh mới được gửi lên Google Sheet.</p></div>
+<div class="vd"><h4>Ví dụ dễ hiểu</h4><p>Giống chỉ hỏi tên khi cần gọi tên: chỉ lấy thứ thật cần. Ba điều phải nói rõ: lấy gì, ai xem được, giữ bao lâu và xóa thế nào.</p></div>
 </div>
 
-<div class="real"><h4>Website của mình làm thế nào</h4>
+<div class="real"><h4>Chỉ vào code (khi bị hỏi)</h4>
 <table class="mini">
 <tr><th>Dữ liệu</th><th>Ở đâu</th><th>Bằng chứng</th></tr>
-<tr><td>Điểm, kế hoạch, tiến độ 21 ngày, mã ẩn danh, lựa chọn đồng ý, lượt chơi dở</td><td><b>Chỉ trong điện thoại</b> học sinh (localStorage: <code>nbn:challenge:v2</code>, <code>nbn:cid</code>, <code>nbn:consent</code>, <code>nbn:round:v1</code>)</td><td><code>challenge.js</code> dòng 183; <code>research.js</code> dòng 1-3; <code>progress.js</code> dòng 1</td></tr>
-<tr><td>Từng câu trả lời trong 4 trò chơi</td><td><b>Không gửi đi</b>, chỉ dùng để tính điểm trên máy</td><td><code>App.jsx</code> hàm <code>results</code> dòng 34</td></tr>
-<tr><td>Kết quả gửi nghiên cứu: giờ, mã ẩn danh, ngày, trường, lớp, giới tính, điểm, mức, 4 thanh, lý do, kế hoạch</td><td><b>Google Sheet</b> (đã nối, đang hoạt động), chỉ khi học sinh tích đồng ý</td><td><code>research.js</code> dòng 6-19, 105; <code>App.jsx</code> dòng 93-100</td></tr>
+<tr><td>Điểm, kế hoạch, tiến độ 21 ngày, mã ẩn danh, lựa chọn đồng ý, lượt chơi dở</td><td><b>Chỉ trong điện thoại</b> học sinh (localStorage: <code>nbn:challenge:v2</code>, <code>nbn:cid</code>, <code>nbn:consent</code>, <code>nbn:round:v1</code>)</td><td><code>src/lib/challenge.js</code> dòng 183; <code>src/lib/research.js</code> dòng 1-3; <code>src/lib/progress.js</code> dòng 1</td></tr>
+<tr><td>Từng câu trả lời trong 4 trò chơi</td><td><b>Không gửi đi</b>, chỉ dùng tính điểm trên máy</td><td><code>App.jsx</code> hàm <code>results</code> dòng 34</td></tr>
+<tr><td>Kết quả gửi nghiên cứu: giờ, mã ẩn danh, ngày, trường, lớp, giới tính, điểm, mức, 4 thanh, lý do, kế hoạch</td><td><b>Google Sheet</b> (đã nối, đang hoạt động), chỉ khi học sinh tích đồng ý</td><td><code>src/lib/research.js</code> dòng 6-19, 105; <code>App.jsx</code> dòng 93-100</td></tr>
 <tr><td>Tin nhắn và ảnh với Hạt Bắp</td><td>Không lưu ở máy chủ nhóm (mã không có lệnh ghi). Chữ và ảnh <b>được gửi cho nhà cung cấp AI</b> để trả lời. Ảnh chỉ nằm trong bộ nhớ tạm.</td><td><code>api/coach.js</code> (không có lưu trữ); <code>Coach.jsx</code> dòng 18</td></tr>
 </table>
 <ul style="margin-top:2mm">
 <li><b>Không thu thập</b> tên, email, số điện thoại. Trường, lớp, giới tính là tùy chọn. Không đồng ý thì không gửi gì (<code>App.jsx</code> dòng 97).</li>
-<li><b>Lời đồng ý nói đúng và đủ:</b> dòng chữ ở màn Cài đặt (<code>content.js</code> dòng 439, <code>consentNote</code>) liệt kê tất cả dữ liệu sẽ gửi, kèm cam kết "xóa khi nghiên cứu kết thúc; muốn xóa sớm, nhờ thầy cô báo cho nhóm".</li>
-<li><b>Thời hạn lưu:</b> dữ liệu được <b>xóa khi nghiên cứu kết thúc</b> (đúng như dòng cam kết ở trên).</li>
-<li><b>Cách xóa theo yêu cầu:</b> màn Cài đặt hiện <b>mã ẩn danh</b> của học sinh (8 ký tự đầu của mã, <code>Info.jsx</code> dòng 49, <code>content.js</code> dòng 96). Học sinh đưa mã cho thầy cô, nhóm tìm các dòng có mã đó trong Sheet và xóa. Trên máy, học sinh bấm "Chơi lại từ đầu" hoặc xóa dữ liệu trình duyệt.</li>
-<li><b>Ai truy cập:</b> dữ liệu Sheet chỉ tài khoản Google của chủ Sheet và người được chia sẻ. Địa chỉ <code>?summary=1</code> chỉ trả số tổng hợp, không trả từng dòng (<code>sheet.gs</code> dòng 118-135).</li>
+<li>Lời đồng ý: <code>consentNote</code> ở <code>src/lib/content.js</code> dòng 439 liệt kê hết dữ liệu sẽ gửi, kèm cam kết "xóa khi nghiên cứu kết thúc; muốn xóa sớm, nhờ thầy cô báo cho nhóm".</li>
+<li><b>Thời hạn lưu:</b> xóa khi nghiên cứu kết thúc.</li>
+<li><b>Xóa theo yêu cầu:</b> màn Cài đặt hiện <b>mã ẩn danh</b> (8 ký tự đầu của mã; <code>Info.jsx</code> dòng 49, <code>src/lib/content.js</code> dòng 96). Học sinh đưa mã cho thầy cô, nhóm tìm các dòng có mã đó trong Sheet và xóa. Trên máy: bấm "Chơi lại từ đầu" hoặc xóa dữ liệu trình duyệt.</li>
+<li><b>Ai truy cập:</b> chỉ tài khoản Google của chủ Sheet và người được chia sẻ. Địa chỉ <code>?summary=1</code> chỉ trả số tổng hợp, không trả từng dòng (<code>sheet.gs</code> dòng 118-135).</li>
 </ul></div>
 
 <div class="todo"><h4>Giới hạn còn lại</h4>
 <ul>
-<li><b>Nhật ký truy cập:</b> website không tự ghi nhật ký riêng. Nền tảng Vercel và nhà cung cấp AI có thể giữ nhật ký kỹ thuật chuẩn của họ, nhóm không kiểm soát phần này.</li>
+<li>Website không tự ghi nhật ký truy cập riêng. Vercel và nhà cung cấp AI có thể giữ nhật ký kỹ thuật của họ, nhóm không kiểm soát phần này.</li>
 <li>Nên liệt kê tên những người có quyền vào Sheet và chỉ giữ quyền tối thiểu.</li>
 </ul></div>
 
-<div class="say"><h4>Câu trả lời mẫu (30 giây)</h4>
-<p>"Chúng em lấy rất ít dữ liệu: không tên, không email, và từng câu trả lời trong trò chơi không được gửi đi. Điểm và tiến độ nằm ngay trong điện thoại học sinh. Chỉ khi học sinh tích đồng ý, kết quả ẩn danh mới được gửi lên một Google Sheet mà chỉ nhóm có quyền xem. Học sinh thấy mã ẩn danh của mình trong phần Cài đặt, đưa mã cho thầy cô là nhóm xóa dòng đó. Toàn bộ dữ liệu sẽ được xóa khi nghiên cứu kết thúc."</p></div>
+<div class="say"><h4>Nói 30 giây</h4>
+<p>Chúng em lấy rất ít dữ liệu: không tên, không email. Từng câu trả lời trong trò chơi không được gửi đi. Điểm và tiến độ nằm ngay trong điện thoại học sinh. Chỉ khi học sinh tích đồng ý, kết quả ẩn danh mới lên một Google Sheet mà chỉ nhóm được xem. Học sinh thấy mã ẩn danh của mình trong phần Cài đặt. Đưa mã cho thầy cô là nhóm xóa dòng đó. Toàn bộ dữ liệu sẽ được xóa khi nghiên cứu kết thúc.</p></div>
 </section>
 <!-- ============ Q90 ============ -->
 <section class="q">
@@ -368,23 +380,22 @@ section.q.pb{margin-top:0}
 <div class="qtext">Nhóm đã kiểm thử trên những trình duyệt, thiết bị và kích thước màn hình nào? Có kiểm tra khả năng truy cập cho học sinh dùng điện thoại cấu hình thấp không?</div>
 <div class="goodtip">Dấu hiệu câu trả lời tốt: Có danh sách thiết bị/trình duyệt, lỗi phát hiện và cách khắc phục.</div>
 <span class="st st-yes">Đã làm: giả lập 9 cỡ màn hình và thử trên điện thoại thật của nhóm</span>
-<div class="concept"><h4>Khái niệm cần biết</h4>
-<p>Mỗi điện thoại và trình duyệt hiển thị hơi khác nhau, như cùng một bản nhạc nhưng đàn ở mỗi cây đàn nghe khác. <b>Giả lập</b> (emulation) là bắt máy tính giả làm điện thoại (màn nhỏ, CPU chậm, mạng yếu) để thử nhanh, nhưng vẫn <b>không thay được máy thật</b>. <b>Khả năng truy cập</b> (accessibility) là mọi học sinh dùng được, kể cả máy yếu, mạng chậm, màn nhỏ.</p></div>
+<div class="chot"><h4>Câu chốt</h4><p>Chúng em đã giả lập 9 cỡ màn hình và thử trên điện thoại thật của các thành viên. Giả lập thì không thay được máy thật.</p></div>
+<div class="vd"><h4>Ví dụ dễ hiểu</h4><p>Cùng một bản nhạc, mỗi cây đàn nghe một khác. Mỗi điện thoại hiển thị cũng hơi khác. Giả lập là bắt máy tính giả làm điện thoại để thử nhanh.</p></div>
 </div>
 
-<div class="real"><h4>Website của mình đã kiểm tra gì (ngày 09/12/2026)</h4>
+<div class="real"><h4>Chỉ vào code và số đo (khi bị hỏi). Đo ngày 09/12/2026</h4>
 <ul>
-<li><b>Cách đo:</b> máy tính Intel i7-10700, trình duyệt Chrome 158 chạy ẩn, điều khiển bằng chương trình, bản đóng gói thật chạy trên localhost. <b>Đây là giả lập trên laptop, không phải điện thoại thật hay internet thật.</b></li>
-<li><b>153 phép kiểm tra:</b> 17 màn hình × 9 độ rộng (320, 360, 375, 390, 412, 768, 1024, 1366, 1440 px). Kết quả: <b>không có màn nào bị tràn ngang</b>, <b>không có chữ nhỏ hơn 12 px</b>.</li>
-<li><b>Lỗi phát hiện và đã sửa:</b> (1) màn Thử thách ở 320 px: ô đếm bị tràn, nút đóng bị bóp hẹp; (2) vùng chạm quá nhỏ ở ô tích đồng ý, nút "Xem kế hoạch" và liên kết ở màn nhiệm vụ ngày. Các lỗi này do đợt rà soát tìm ra và đã được sửa trong <code>theme.css</code> và các màn hình.</li>
-<li><b>Máy yếu (giả lập):</b> hồ sơ "điện thoại tầm trung" 360×740, CPU chậm 4 lần, trễ mạng 150 ms, tốc độ 1,6 Mbps: trang hiện nội dung sau khoảng 1,3 giây (số liệu ở Câu 95).</li>
-<li><b>Điện thoại thật:</b> nhóm đã thiết kế cho điện thoại và <b>đã thử trên điện thoại thật của các thành viên</b>, kết quả ổn. Tên từng máy ghi ở bảng bên dưới.</li>
-<li>Thiết kế sẵn cho điện thoại: <code>index.html</code> dòng 5 có viewport; bố cục máy tính chỉ bật từ 768 px (<code>theme.css</code> dòng 187); tắt hiệu ứng khi máy bật "giảm chuyển động" (dòng 180); <code>lang="vi"</code>; nhiều nút và ảnh có nhãn <code>aria-</code>, <code>alt</code>.</li>
-<li>Nhẹ: lưu sẵn chỉ <b>17 tệp, khoảng 363 KiB</b>; tải lần đầu khoảng 193 KB.</li>
+<li><b>Cách đo:</b> máy tính Intel i7-10700, Chrome 158 chạy ẩn, điều khiển bằng chương trình, bản đóng gói thật trên localhost. <b>Đây là giả lập trên laptop, không phải điện thoại thật hay internet thật.</b></li>
+<li><b>153 phép kiểm tra:</b> 17 màn hình × 9 độ rộng (320, 360, 375, 390, 412, 768, 1024, 1366, 1440 px). Kết quả: <b>không màn nào tràn ngang</b>, <b>không chữ nhỏ hơn 12 px</b>.</li>
+<li><b>Lỗi đã sửa:</b> (1) màn Thử thách ở 320 px: ô đếm tràn, nút đóng bị bóp hẹp; (2) vùng chạm quá nhỏ ở ô tích đồng ý, nút "Xem kế hoạch" và liên kết ở màn nhiệm vụ ngày. Sửa trong <code>theme.css</code> và các màn hình.</li>
+<li><b>Máy yếu (giả lập):</b> 360×740, CPU chậm 4 lần, trễ mạng 150 ms, 1,6 Mbps: nội dung hiện sau khoảng 1,3 giây (xem Câu 95).</li>
+<li><b>Điện thoại thật:</b> nhóm <b>đã thử trên điện thoại thật của các thành viên</b>, kết quả ổn. Tên từng máy ghi ở bảng dưới.</li>
+<li>Nhẹ: 17 tệp lưu sẵn, khoảng 363 KiB; tải lần đầu khoảng 193 KB. Thiết kế cho điện thoại: <code>index.html</code> dòng 5 có viewport; bố cục máy tính chỉ bật từ 768 px (<code>theme.css</code> dòng 187); tắt hiệu ứng khi máy bật "giảm chuyển động" (dòng 180); <code>lang="vi"</code>; nhiều nút và ảnh có nhãn <code>aria-</code>, <code>alt</code>.</li>
 </ul></div>
 
-<div class="real"><h4>Bảng ghi các điện thoại thật đã thử (mỗi bạn tự điền tên máy mình đã dùng)</h4>
-<p class="small">Điền đúng tên máy thật. Không điền máy chưa thử. Các mục đã kiểm tra: chữ đọc được; nút chạm được; trò đếm giờ mượt; tải lần đầu; mất mạng giữa chừng; gửi ảnh cho Hạt Bắp; xoay ngang.</p>
+<div class="real"><h4>Bảng điện thoại thật đã thử (mỗi bạn tự điền tên máy của mình)</h4>
+<p class="small">Chỉ điền máy thật đã dùng. Các mục đã kiểm tra: chữ đọc được; nút chạm được; trò đếm giờ mượt; tải lần đầu; mất mạng giữa chừng; gửi ảnh cho Hạt Bắp; xoay ngang.</p>
 <table class="fill">
 <tr><th>Thiết bị (hãng, đời)</th><th>Hệ điều hành</th><th>Trình duyệt</th><th>Màn hình</th><th>Lỗi phát hiện</th><th>Cách sửa / kết quả</th></tr>
 <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
@@ -392,8 +403,8 @@ section.q.pb{margin-top:0}
 <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 </table></div>
 
-<div class="say"><h4>Câu trả lời mẫu (30 giây)</h4>
-<p>"Chúng em đã kiểm tra tự động 17 màn hình ở 9 độ rộng từ 320 đến 1440 px: không màn nào bị tràn ngang, không chữ nào nhỏ hơn 12 px. Đợt rà soát tìm ra lỗi ô đếm tràn ở màn hình 320 px và vài nút chạm quá nhỏ, chúng em đã sửa. Với máy yếu, chúng em giả lập CPU chậm 4 lần và mạng 1,6 Mbps: trang hiện sau khoảng 1,3 giây. Ngoài giả lập, chúng em còn thử trên điện thoại thật của các thành viên là [tên máy], kết quả ổn."</p><p class="small"><b>Thay [tên máy] bằng máy thật các bạn đã dùng.</b></p></div>
+<div class="say"><h4>Nói 30 giây</h4>
+<p>Chúng em kiểm tra tự động 17 màn hình ở 9 độ rộng, từ 320 đến 1440 pixel. Không màn nào tràn ngang, không chữ nào nhỏ hơn 12 pixel. Chúng em tìm ra lỗi ô đếm tràn ở màn 320 pixel và vài nút chạm quá nhỏ, và đã sửa. Với máy yếu, chúng em giả lập CPU chậm 4 lần, mạng 1,6 Mbps: trang hiện sau khoảng 1,3 giây. Ngoài giả lập, chúng em còn thử trên điện thoại thật của các thành viên là [tên máy], kết quả ổn.</p><p class="small"><b>Thay [tên máy] bằng máy thật các bạn đã dùng.</b></p></div>
 </section>
 <!-- ============ Q91 ============ -->
 <section class="q">
@@ -402,29 +413,31 @@ section.q.pb{margin-top:0}
 <div class="qtext">Nếu mất mạng giữa chừng, câu trả lời của học sinh có bị mất không? Website có thông báo trạng thái hoặc cho phép tiếp tục làm bài không?</div>
 <div class="goodtip">Dấu hiệu câu trả lời tốt: Có cơ chế xử lý lỗi, lưu tạm hoặc thông báo rõ ràng.</div>
 <span class="st st-yes">Đã làm, đã thử khi cắt mạng</span>
-<div class="concept"><h4>Khái niệm cần biết</h4>
-<p>Có hai kiểu "lưu": <b>trong bộ nhớ tạm</b> (như viết lên bảng, đóng tab là mất) và <b>trong localStorage</b> (như ghi vào sổ, còn mãi). Phần cần mạng (hỏi AI, gửi Sheet) khác phần không cần (chơi, tính điểm). <b>Hàng chờ</b> (outbox) là cái giỏ giữ thư chưa gửi được, có mạng lại thì gửi.</p></div>
+<div class="chot"><h4>Câu chốt</h4><p>Không mất. Game lưu trên máy nên mất mạng vẫn chơi. Kết quả chưa gửi được thì xếp hàng chờ, có mạng tự gửi.</p></div>
+<div class="vd"><h4>Ví dụ dễ hiểu</h4><p>Có hai kiểu lưu: viết lên bảng thì đóng tab là mất, ghi vào sổ thì còn mãi. Thư chưa gửi được thì bỏ vào giỏ, có mạng thì gửi.</p></div>
 </div>
 <figure><svg class="dg" viewBox="0 0 700 335" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B6B6B"/></marker></defs><text x="120" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#6B6B6B">VIỆC ĐANG LÀM</text><text x="365" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#6B6B6B">NẾU MẤT MẠNG / TẢI LẠI</text><text x="595" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#6B6B6B">KẾT QUẢ</text><rect x="10" y="38" width="220" height="58" rx="10" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="2"/><text x="120.0" y="63.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Đang chơi Màn 1</text><text x="120.0" y="79.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">(4 trò + tự đánh giá)</text><rect x="270" y="38" width="190" height="58" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="2"/><text x="365.0" y="63.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Tải lại trang</text><text x="365.0" y="79.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">giữa chừng</text><rect x="500" y="38" width="190" height="58" rx="10" fill="#EAF7F0" stroke="#3CB371" stroke-width="2"/><text x="595.0" y="63.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Về đúng màn, giữ</text><text x="595.0" y="79.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">câu đã trả lời</text><path d="M230 67 L270 67" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a4)"/><path d="M460 67 L500 67" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a4)"/><rect x="10" y="112" width="220" height="58" rx="10" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="2"/><text x="120.0" y="137.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Lưu kế hoạch,</text><text x="120.0" y="153.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">hoàn thành một ngày</text><rect x="270" y="112" width="190" height="58" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="2"/><text x="365.0" y="137.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Lưu vào localStorage</text><text x="365.0" y="153.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">(nbn:challenge:v2)</text><rect x="500" y="112" width="190" height="58" rx="10" fill="#EAF7F0" stroke="#3CB371" stroke-width="2"/><text x="595.0" y="137.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Còn nguyên, mở lại</text><text x="595.0" y="153.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">bấm Tiếp tục</text><path d="M230 141 L270 141" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a4)"/><path d="M460 141 L500 141" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a4)"/><rect x="10" y="186" width="220" height="58" rx="10" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="2"/><text x="120.0" y="219.6" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Hỏi Hạt Bắp (AI)</text><rect x="270" y="186" width="190" height="58" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="2"/><text x="365.0" y="211.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Mất mạng, lỗi,</text><text x="365.0" y="227.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">quá giờ hoặc hết lượt</text><rect x="500" y="186" width="190" height="58" rx="10" fill="#FFF8EC" stroke="#E07F00" stroke-width="2"/><text x="595.0" y="211.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Báo "mất mạng" hoặc</text><text x="595.0" y="227.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">câu soạn sẵn</text><path d="M230 215 L270 215" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a4)"/><path d="M460 215 L500 215" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a4)"/><rect x="10" y="260" width="220" height="58" rx="10" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="2"/><text x="120.0" y="285.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Gửi điểm lên Sheet</text><text x="120.0" y="301.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">(nếu đồng ý)</text><rect x="270" y="260" width="190" height="58" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="2"/><text x="365.0" y="293.6" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Mất mạng lúc gửi</text><rect x="500" y="260" width="190" height="58" rx="10" fill="#EAF7F0" stroke="#3CB371" stroke-width="2"/><text x="595.0" y="285.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Xếp hàng chờ,</text><text x="595.0" y="301.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">tự gửi khi có mạng</text><path d="M230 289 L270 289" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a4)"/><path d="M460 289 L500 289" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a4)"/></svg>
 <p class="cap">Hình 3. Bốn việc, bốn kết cục khi mất mạng hoặc tải lại. Xanh: an toàn. Vàng: có phương án B.</p></figure>
 
-<div class="real"><h4>Website của mình làm thế nào</h4>
+<div class="real"><h4>Chỉ vào code (khi bị hỏi)</h4>
 <ul>
-<li><b>Chơi game không cần mạng:</b> sau lần mở đầu, các tệp được cất sẵn (PWA, <code>vite.config.js</code> dòng 39-60). <b>Đã thử thật:</b> sau lần vào đầu, cắt mạng rồi tải lại, app vẫn tải đầy đủ từ bộ nhớ của service worker.</li>
-<li><b>Báo trạng thái rõ ràng:</b> <code>OfflineBanner.jsx</code> (gắn ở <code>App.jsx</code> dòng 135) hiện "Đang mất mạng, tiến độ vẫn được lưu trên máy" và tự biến mất khi có mạng lại (đã thử đúng như vậy).</li>
-<li><b>Lượt chơi dở được lưu:</b> <code>progress.js</code> (<code>saveProgress</code> dòng 12, <code>loadProgress</code> dòng 21, khóa <code>nbn:round:v1</code>), gọi từ <code>App.jsx</code> dòng 74-80 và khôi phục lúc mở (dòng 53-57). Tải lại thì về đúng màn, giữ các câu đã trả lời. Trò chơi có đếm giờ chạy lại từ đầu trò đó.</li>
-<li><b>Tiến độ thử thách:</b> lưu mỗi khi lưu kế hoạch hoặc xong một ngày (<code>challenge.js</code> dòng 183, <code>persist</code> ở <code>App.jsx</code> dòng 112).</li>
-<li><b>Gửi Sheet khi mất mạng:</b> <code>sendOrQueue</code> (<code>research.js</code> dòng 194) xếp dòng chưa gửi được vào hàng chờ trong localStorage (khóa <code>nbn:outbox</code>, tối đa 20, cùng mã và ngày thì thay dòng cũ). <code>flushOutbox</code> (dòng 181) tự gửi lại khi mở app và khi sự kiện <code>online</code> xảy ra (<code>App.jsx</code> dòng 82-91). Chỉ chạy khi học sinh đã đồng ý.</li>
-<li><b>Hạt Bắp khi mất mạng:</b> <code>askCoach</code> (<code>src/lib/coach.js</code> dòng 25-28) thấy offline thì trả ngay thông báo "bạn đang mất mạng". Lỗi hay quá giờ (20 giây, ảnh 30 giây) thì hiện câu soạn sẵn (<code>content.js</code> dòng 393). Đứt giữa chừng thì giữ phần đã nhận.</li>
+<li><b>Chơi không cần mạng:</b> PWA cất sẵn tệp (<code>vite.config.js</code> dòng 39-60). Đã thử thật: sau lần vào đầu, cắt mạng rồi tải lại, app vẫn tải đầy đủ.</li>
+<li><b>Thanh báo:</b> <code>OfflineBanner.jsx</code> (gắn ở <code>App.jsx</code> dòng 135) hiện "Đang mất mạng, tiến độ vẫn được lưu trên máy", tự biến mất khi có mạng (đã thử đúng vậy).</li>
+<li><b>Lượt chơi dở:</b> <code>app/src/lib/progress.js</code>: <code>saveProgress</code> dòng 12, <code>loadProgress</code> dòng 21, khóa <code>nbn:round:v1</code>. <code>App.jsx</code> dòng 74-80 lưu, dòng 53-57 khôi phục. Tải lại thì về đúng màn, giữ câu đã trả lời. Trò đếm giờ chạy lại từ đầu trò đó.</li>
+<li><b>Tiến độ thử thách:</b> <code>app/src/lib/challenge.js</code> dòng 183; <code>persist</code> ở <code>App.jsx</code> dòng 112.</li>
+<li><b>Gửi Sheet:</b> <code>app/src/lib/research.js</code>: <code>sendOrQueue</code> dòng 194 xếp dòng chưa gửi vào hàng chờ (khóa <code>nbn:outbox</code>, tối đa 20, cùng mã và ngày thì thay dòng cũ). <code>flushOutbox</code> dòng 181 gửi lại khi mở app và khi có sự kiện <code>online</code> (<code>App.jsx</code> dòng 82-91). Chỉ chạy khi đã đồng ý.</li>
+<li><b>Hạt Bắp:</b> <code>askCoach</code> (<code>app/src/lib/coach.js</code> dòng 25-28) thấy offline thì báo ngay "bạn đang mất mạng". Lỗi hoặc quá giờ (20 giây, ảnh 30 giây) thì hiện câu soạn sẵn (<code>app/src/lib/content.js</code> dòng 393). Đứt giữa chừng thì giữ phần đã nhận.</li>
 </ul></div>
 
 <div class="todo"><h4>Giới hạn còn lại</h4>
 <ul>
-<li>Hạn chế đã biết: hàng chờ chỉ gửi lại khi app đang mở; tối đa 20 dòng; trò chơi đếm giờ phải chơi lại từ đầu trò đó.</li>
+<li>Hàng chờ chỉ gửi lại khi app đang mở.</li>
+<li>Hàng chờ tối đa 20 dòng.</li>
+<li>Trò chơi đếm giờ phải chơi lại từ đầu trò đó.</li>
 </ul></div>
 
-<div class="say"><h4>Câu trả lời mẫu (30 giây)</h4>
-<p>"Không mất. Game chạy ngay trong điện thoại nên mất mạng vẫn chơi được, và có thanh báo 'đang mất mạng, tiến độ vẫn được lưu trên máy'. Lượt chơi dở được lưu nên tải lại trang vẫn về đúng chỗ, tiến độ 21 ngày cũng được lưu. Kết quả gửi nghiên cứu nếu chưa gửi được sẽ nằm trong hàng chờ và tự gửi khi có mạng. Hỏi Hạt Bắp lúc mất mạng thì có thông báo và câu soạn sẵn. Chúng em đã thử cắt mạng rồi tải lại để kiểm tra điều này."</p></div>
+<div class="say"><h4>Nói 30 giây</h4>
+<p>Không mất ạ. Game chạy ngay trong điện thoại nên mất mạng vẫn chơi được. Có thanh báo "đang mất mạng, tiến độ vẫn được lưu trên máy". Lượt chơi dở được lưu, nên tải lại trang vẫn về đúng chỗ. Tiến độ 21 ngày cũng được lưu. Kết quả chưa gửi được nằm trong hàng chờ và tự gửi khi có mạng. Hỏi Hạt Bắp lúc mất mạng thì có thông báo và câu soạn sẵn. Chúng em đã thử cắt mạng rồi tải lại để kiểm tra.</p></div>
 </section>
 <!-- ============ Q92 ============ -->
 <section class="q">
@@ -433,31 +446,32 @@ section.q.pb{margin-top:0}
 <div class="qtext">Website có cơ chế giới hạn số lần gọi AI, giới hạn độ dài dữ liệu hoặc chống gửi yêu cầu liên tục không?</div>
 <div class="goodtip">Dấu hiệu câu trả lời tốt: Nêu được giới hạn tần suất, xác thực và kiểm soát chi phí.</div>
 <span class="st st-yes">Đã làm, có kiểm thử thật</span>
-<div class="concept"><h4>Khái niệm cần biết</h4>
-<p>Mỗi lần gọi AI <b>tốn tiền</b>. Nếu ai cũng bấm liên tục, tiền của nhóm sẽ hết. <b>Giới hạn tần suất</b> giống phát số thứ tự ở phòng khám: mỗi người chỉ được một số lần trong một khoảng thời gian. Nhóm còn <b>giới hạn độ dài</b> để mỗi lượt gọi không quá lớn.</p></div>
+<div class="chot"><h4>Câu chốt</h4><p>Có ba lớp chặn: điện thoại giới hạn 20 tin mỗi ngày, máy chủ giới hạn số lần và độ dài, và tài khoản trả trước giữ trần chi phí.</p></div>
+<div class="vd"><h4>Ví dụ dễ hiểu</h4><p>Giống phát số thứ tự ở phòng khám: mỗi người chỉ được một số lần trong một khoảng thời gian. Mỗi lần gọi AI tốn tiền, nên phải giới hạn.</p></div>
 </div>
 <figure><svg class="dg" viewBox="0 0 700 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B6B6B"/></marker></defs><rect x="10" y="8" width="420" height="46" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="2"/><text x="220.0" y="35.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3D3D3D">Điện thoại: hôm nay đã dùng đủ 20 tin chưa?</text><path d="M220 54 L220 73" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a5)"/><path d="M430 31 L460 31" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a5)"/><rect x="460" y="8" width="230" height="46" rx="10" fill="#FFF8EC" stroke="#E07F00" stroke-width="2"/><text x="575.0" y="27.7" text-anchor="middle" font-size="12" font-weight="800" fill="#3D3D3D">Đủ rồi:</text><text x="575.0" y="42.7" text-anchor="middle" font-size="11" font-weight="600" fill="#3D3D3D">hẹn mai, không gọi máy chủ</text><rect x="10" y="73" width="420" height="46" rx="10" fill="#FFF3DC" stroke="#E07F00" stroke-width="2"/><text x="220.0" y="92.6" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3D3D3D">Máy chủ ①: đúng dạng không?</text><text x="220.0" y="108.2" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3D3D3D">POST, tối đa 12 tin, mỗi tin ≤ 500 chữ</text><path d="M220 119 L220 138" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a5)"/><path d="M430 96 L460 96" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a5)"/><rect x="460" y="73" width="230" height="46" rx="10" fill="#FDECEA" stroke="#F25C54" stroke-width="2"/><text x="575.0" y="92.7" text-anchor="middle" font-size="12" font-weight="800" fill="#3D3D3D">Sai dạng:</text><text x="575.0" y="107.7" text-anchor="middle" font-size="11" font-weight="600" fill="#3D3D3D">trả lỗi 400</text><rect x="10" y="138" width="420" height="46" rx="10" fill="#FFF3DC" stroke="#E07F00" stroke-width="2"/><text x="220.0" y="165.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3D3D3D">Máy chủ ②: tin có dấu hiệu khủng hoảng không?</text><path d="M220 184 L220 203" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a5)"/><path d="M430 161 L460 161" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a5)"/><rect x="460" y="138" width="230" height="46" rx="10" fill="#FFF8EC" stroke="#E07F00" stroke-width="2"/><text x="575.0" y="157.7" text-anchor="middle" font-size="12" font-weight="800" fill="#3D3D3D">Có:</text><text x="575.0" y="172.7" text-anchor="middle" font-size="11" font-weight="600" fill="#3D3D3D">hiện lời nhắn an toàn + số 111</text><rect x="10" y="203" width="420" height="46" rx="10" fill="#FFF3DC" stroke="#E07F00" stroke-width="2"/><text x="220.0" y="222.6" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3D3D3D">Máy chủ ③: số thứ tự: 20 lần/10 phút mỗi học sinh,</text><text x="220.0" y="238.2" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3D3D3D">≤ 120 mỗi IP, ≤ 300 mỗi giờ cả hệ thống</text><path d="M220 249 L220 268" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a5)"/><path d="M430 226 L460 226" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a5)"/><rect x="460" y="203" width="230" height="46" rx="10" fill="#FDECEA" stroke="#F25C54" stroke-width="2"/><text x="575.0" y="222.7" text-anchor="middle" font-size="12" font-weight="800" fill="#3D3D3D">Quá số:</text><text x="575.0" y="237.7" text-anchor="middle" font-size="11" font-weight="600" fill="#3D3D3D">lỗi 429, báo "đang bận"</text><rect x="10" y="268" width="420" height="46" rx="10" fill="#FFF3DC" stroke="#E07F00" stroke-width="2"/><text x="220.0" y="287.6" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3D3D3D">Máy chủ ④: có key không? DeepSeek kịp trả lời</text><text x="220.0" y="303.2" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3D3D3D">trong 15 giây không? (tối đa 350 token)</text><path d="M220 314 L220 333" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a5)"/><path d="M430 291 L460 291" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a5)"/><rect x="460" y="268" width="230" height="46" rx="10" fill="#FDECEA" stroke="#F25C54" stroke-width="2"/><text x="575.0" y="287.7" text-anchor="middle" font-size="12" font-weight="800" fill="#3D3D3D">Không:</text><text x="575.0" y="302.7" text-anchor="middle" font-size="11" font-weight="600" fill="#3D3D3D">lỗi 503, dùng câu soạn sẵn</text><rect x="10" y="333" width="420" height="46" rx="10" fill="#EAF7F0" stroke="#3CB371" stroke-width="2"/><text x="220.0" y="360.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3D3D3D">Gọi DeepSeek, trả lời từng đoạn về điện thoại</text></svg>
 <p class="cap">Hình 4. Yêu cầu phải qua từng cổng trước khi tới AI. Cổng nào chặn thì học sinh nhận lời nhắn thay vì lỗi trắng trang.</p></figure>
 
-<div class="real"><h4>Website của mình làm thế nào</h4>
+<div class="real"><h4>Chỉ vào code (khi bị hỏi)</h4>
 <ul>
-<li><b>Giới hạn tần suất ở máy chủ</b> (<code>coach.js</code>, <code>createRateLimiter</code> dòng 100, gọi ở dòng 161): đếm theo <b>cặp IP và mã học sinh</b> (<code>sanitizeClientId</code>, dòng 137): tối đa 20 lần trong 10 phút mỗi học sinh. Có thêm chốt chặn <b>120 lần mỗi 10 phút cho mỗi IP</b> và <b>300 lần mỗi giờ cho cả hệ thống</b>. Quá thì trả lỗi 429. Nhờ đếm theo học sinh, cả lớp dùng chung Wi-Fi không còn chung một giới hạn 20 lần.</li>
-<li><b>Đã kiểm thử thật:</b> gửi nhanh 25 yêu cầu từ một mã học sinh, <b>20 yêu cầu đầu được nhận, 5 yêu cầu cuối bị lỗi 429</b>, đúng thiết kế.</li>
-<li><b>Giới hạn ở điện thoại:</b> 20 tin mỗi ngày, đếm trong localStorage (<code>coachSafety.js</code>, <code>createLimiter</code> dòng 138).</li>
-<li><b>Giới hạn độ dài:</b> tối đa 12 tin, mỗi tin 500 ký tự (dòng 6-7); ảnh được thu nhỏ còn 1024 px ở điện thoại, máy chủ từ chối ảnh quá 1,6 triệu ký tự; AI trả tối đa 350 token (dòng 178), quá 15 giây thì bỏ (dòng 210).</li>
-<li><b>Ưu tiên an toàn:</b> phát hiện khủng hoảng chạy <b>trước</b> cổng giới hạn (dòng 159 rồi 161), nên lời nhắn hỗ trợ không bị chặn.</li>
-<li><b>Kiểm soát chi phí:</b> tài khoản DeepSeek là <b>trả trước</b>, số dư chính là trần chi tiêu cuối cùng. Cộng với giới hạn 300 lần mỗi giờ, chi phí không thể vượt kiểm soát.</li>
-<li><b>Giới hạn gửi Sheet:</b> tối đa 10 dòng mỗi mã mỗi giờ (<code>sheet.gs</code> dòng 67, đã triển khai, xem Câu 87).</li>
+<li><b>Máy chủ</b> (<code>app/api/coach.js</code>): <code>createRateLimiter</code> dòng 100, gọi ở dòng 161. Đếm theo <b>cặp IP và mã học sinh</b> (<code>sanitizeClientId</code> dòng 137): tối đa 20 lần trong 10 phút mỗi học sinh. Thêm chốt <b>120 lần mỗi 10 phút mỗi IP</b> và <b>300 lần mỗi giờ cả hệ thống</b>. Quá thì trả 429. Cả lớp dùng chung Wi-Fi không còn chung một giới hạn 20 lần.</li>
+<li><b>Đã thử thật:</b> gửi nhanh 25 yêu cầu từ một mã: <b>20 đầu được nhận, 5 cuối bị lỗi 429</b>.</li>
+<li><b>Điện thoại:</b> 20 tin mỗi ngày, đếm trong localStorage (<code>app/src/lib/coachSafety.js</code>, <code>createLimiter</code> dòng 138).</li>
+<li><b>Độ dài:</b> tối đa 12 tin, mỗi tin 500 ký tự (dòng 6-7). Ảnh thu nhỏ còn 1024 px ở điện thoại; máy chủ từ chối ảnh quá 1,6 triệu ký tự. AI trả tối đa 350 token (dòng 178), quá 15 giây thì bỏ (dòng 210).</li>
+<li><b>An toàn trước:</b> phát hiện khủng hoảng chạy <b>trước</b> cổng giới hạn (dòng 159 rồi 161), nên lời nhắn hỗ trợ không bị chặn.</li>
+<li><b>Chi phí:</b> DeepSeek <b>trả trước</b>, số dư là trần chi tiêu. Cộng giới hạn 300 lần mỗi giờ, chi phí không vượt kiểm soát.</li>
+<li><b>Sheet:</b> tối đa 10 dòng mỗi mã mỗi giờ (<code>sheet.gs</code> dòng 67, xem Câu 87).</li>
 </ul></div>
 
-<div class="todo"><h4>Giới hạn thật của cách làm (hãy nói thẳng nếu bị hỏi)</h4>
+<div class="todo"><h4>Giới hạn còn lại</h4>
 <ul>
-<li><b>Chưa có đăng nhập</b> (không xác thực người dùng). Mã học sinh do trình duyệt tự tạo nên có thể bị đổi bằng cách xóa dữ liệu; khi đó chốt chặn theo IP (120 lần) và cả hệ thống (300 lần mỗi giờ) vẫn giữ trần.</li>
-<li>Bộ đếm nằm trong bộ nhớ của máy chủ nên không dùng chung giữa các bản chạy (mã ghi rõ "best-effort"). Giới hạn 20 tin mỗi ngày ở điện thoại có thể bị xóa bằng cách xóa dữ liệu trình duyệt.</li>
+<li><b>Chưa có đăng nhập.</b> Mã học sinh do trình duyệt tự tạo, nên xóa dữ liệu là đổi được mã. Khi đó chốt theo IP (120 lần) và cả hệ thống (300 lần mỗi giờ) vẫn giữ trần.</li>
+<li>Bộ đếm nằm trong bộ nhớ máy chủ, nên không dùng chung giữa các bản chạy (mã ghi "best-effort").</li>
+<li>Giới hạn 20 tin mỗi ngày ở điện thoại xóa được bằng cách xóa dữ liệu trình duyệt.</li>
 </ul></div>
 
-<div class="say"><h4>Câu trả lời mẫu (30 giây)</h4>
-<p>"Có ba lớp. Một, điện thoại đếm tối đa 20 tin mỗi ngày. Hai, máy chủ giới hạn 20 lần trong 10 phút cho mỗi học sinh, 120 lần cho mỗi địa chỉ mạng và 300 lần mỗi giờ cho cả hệ thống để kiểm soát chi phí. Chúng em đã thử gửi 25 yêu cầu liên tiếp: 20 được nhận, 5 bị chặn. Ba, mỗi lần gọi bị giới hạn 12 tin, 500 ký tự mỗi tin, 350 token trả lời, và ảnh phải đúng định dạng, dung lượng. Tài khoản AI trả trước nên số dư là trần chi phí cuối cùng. Chúng em biết chưa có đăng nhập nên chưa chặn tuyệt đối."</p></div>
+<div class="say"><h4>Nói 30 giây</h4>
+<p>Có ba lớp. Một, điện thoại cho tối đa 20 tin mỗi ngày. Hai, máy chủ cho 20 lần trong 10 phút mỗi học sinh, 120 lần mỗi địa chỉ mạng, và 300 lần mỗi giờ cho cả hệ thống để giữ chi phí. Chúng em thử gửi 25 yêu cầu liên tiếp: 20 được nhận, 5 bị chặn. Ba, mỗi lần gọi bị giới hạn 12 tin, 500 ký tự mỗi tin, ảnh phải đúng định dạng và dung lượng. Tài khoản AI trả trước nên số dư là trần chi phí. Chúng em biết chưa có đăng nhập, nên chưa chặn tuyệt đối.</p></div>
 </section>
 <!-- ============ Q93 ============ -->
 <section class="q">
@@ -466,29 +480,30 @@ section.q.pb{margin-top:0}
 <div class="qtext">Các em có lưu phiên bản mã nguồn và lịch sử thay đổi không? Nếu website phát sinh lỗi trong ngày thi, nhóm có thể quay về phiên bản ổn định trước đó không?</div>
 <div class="goodtip">Dấu hiệu câu trả lời tốt: Có kho mã nguồn, lịch sử phiên bản và phương án khôi phục.</div>
 <span class="st st-yes">Đã làm: Git, nhãn bản ổn định đã đẩy lên GitHub</span>
-<div class="concept"><h4>Khái niệm cần biết</h4>
-<p><b>Git</b> giống nút Save trong trò chơi: mỗi lần lưu là một <b>commit</b>, kèm ghi chú và thời gian. <b>GitHub</b> là kho lưu trên mạng. <b>Tag</b> (nhãn) là cái ghim đánh dấu "điểm lưu tốt". Khi bản mới lỗi, ta tải lại điểm lưu cũ, việc này gọi là <b>quay về bản cũ</b> (rollback).</p></div>
+<div class="chot"><h4>Câu chốt</h4><p>Mã nguồn lưu bằng Git trên GitHub, có nhãn bản ổn định ban-on-dinh-2026-12-09. Bản mới lỗi thì quay về bản cũ trên Vercel.</p></div>
+<div class="vd"><h4>Ví dụ dễ hiểu</h4><p>Giống nút Save trong game: mỗi lần lưu là một điểm lưu có ghi chú và thời gian. Lỗi thì tải lại điểm lưu cũ.</p></div>
 </div>
 
-<div class="real"><h4>Website của mình làm thế nào</h4>
+<div class="real"><h4>Chỉ vào code (khi bị hỏi)</h4>
 <ul>
-<li><b>Có kho mã và lịch sử:</b> mã nguồn trong Git, đẩy lên GitHub (kho <code>nao-bong-ngo</code>). Lệnh <code>git log</code> cho thấy lịch sử các điểm lưu từ 22/11/2026, mỗi điểm có ghi chú, ví dụ "Add slice 2: full Level 1 with 4 games", "Add slice 6: research upload, demo mode, PWA". Mỗi tính năng là một commit riêng nên lỗi dễ khoanh vùng.</li>
-<li><b>Đã có nhãn bản ổn định:</b> <code>ban-on-dinh-2026-12-09</code>, gắn vào commit <code>09a73eb</code>, <b>đã đẩy lên GitHub</b>. Nhãn này là bản <b>trước</b> các cải tiến mới.</li>
-<li><b>Cải tiến mới đã gộp vào master</b> qua pull request số 1 (commit gộp <code>965677f</code>), và Vercel đã tự triển khai.</li>
-<li><b>Tự động đưa lên mạng:</b> Vercel lấy mã từ GitHub, mỗi lần đẩy mã lên trang tự cập nhật.</li>
-<li><b>Khóa bí mật không nằm trong lịch sử</b> (Câu 88), nên mở kho cho giám khảo xem là an toàn.</li>
-<li><b>Cách quay về (hai đường):</b> (1) Trong Vercel: mở Deployments, chọn một bản triển khai cũ tốt, dùng Instant Rollback (quay về nhanh). (2) Trong Git: hoàn tác commit gộp bằng <code>git revert -m 1 965677f</code> rồi đẩy lên GitHub, Vercel tự đưa lên mạng; hoặc xem lại bản cũ bằng <code>git switch -c khoi-phuc ban-on-dinh-2026-12-09</code>.</li>
-<li>Dữ liệu học sinh nằm trong máy của họ nên không mất khi quay về bản cũ.</li>
+<li><b>Kho mã:</b> GitHub, kho <code>nao-bong-ngo</code>. <code>git log</code> cho thấy lịch sử từ 22/11/2026, ví dụ "Add slice 2: full Level 1 with 4 games", "Add slice 6: research upload, demo mode, PWA". Mỗi tính năng một commit nên dễ khoanh vùng lỗi.</li>
+<li><b>Nhãn ổn định:</b> <code>ban-on-dinh-2026-12-09</code> gắn vào commit <code>09a73eb</code>, <b>đã đẩy lên GitHub</b>. Đây là bản <b>trước</b> các cải tiến mới.</li>
+<li>Cải tiến mới gộp vào master qua pull request số 1 (commit gộp <code>965677f</code>), Vercel đã tự triển khai.</li>
+<li><b>Tự đưa lên mạng:</b> Vercel lấy mã từ GitHub, mỗi lần đẩy mã là trang tự cập nhật.</li>
+<li>Khóa bí mật không nằm trong lịch sử (Câu 88), nên mở kho cho thầy cô xem là an toàn.</li>
+<li><b>Quay về, hai đường.</b> (1) Vercel: Deployments, chọn bản cũ tốt, Instant Rollback. (2) Git: <code>git revert -m 1 965677f</code> rồi đẩy lên GitHub; hoặc xem bản cũ bằng <code>git switch -c khoi-phuc ban-on-dinh-2026-12-09</code>.</li>
+<li>Dữ liệu học sinh nằm trong máy họ nên không mất khi quay về.</li>
 </ul></div>
 
 <div class="todo"><h4>Lưu ý</h4>
 <ul>
-<li>Nhãn <code>ban-on-dinh-2026-12-09</code> là bản <b>trước</b> các cải tiến (hàng chờ gửi, lưu lượt dở, thanh offline, kiểm tra Sheet). Nếu cần về đúng bản đó, dùng nhãn; nếu chỉ cần bỏ một thay đổi, dùng <code>git revert</code>.</li>
-<li>Sau khi quay về, điện thoại đã cài PWA có thể cần mở lại một lần để nhận bản mới (<code>autoUpdate</code>). Nên diễn tập Instant Rollback một lần trước ngày thi và không sửa mã trong 1 đến 2 ngày trước thi; <code>?demo=1</code> là phương án B.</li>
+<li>Nhãn <code>ban-on-dinh-2026-12-09</code> là bản <b>trước</b> các cải tiến (hàng chờ gửi, lưu lượt dở, thanh offline, kiểm tra Sheet). Cần về đúng bản đó thì dùng nhãn. Chỉ cần bỏ một thay đổi thì dùng <code>git revert</code>.</li>
+<li>Sau khi quay về, điện thoại đã cài PWA có thể cần mở lại một lần để nhận bản mới (<code>autoUpdate</code>).</li>
+<li>Nên diễn tập Instant Rollback một lần trước ngày thi và không sửa mã 1 đến 2 ngày trước thi. <code>?demo=1</code> là phương án B.</li>
 </ul></div>
 
-<div class="say"><h4>Câu trả lời mẫu (30 giây)</h4>
-<p>"Toàn bộ mã nguồn lưu bằng Git và đẩy lên GitHub, mỗi tính năng là một điểm lưu có ghi chú và ngày giờ. Chúng em đã đặt nhãn bản ổn định <b>ban-on-dinh-2026-12-09</b> và đẩy lên GitHub. Nếu bản mới lỗi trong ngày thi, chúng em chọn lại bản triển khai cũ trên Vercel (Instant Rollback) hoặc hoàn tác bằng Git."</p></div>
+<div class="say"><h4>Nói 30 giây</h4>
+<p>Toàn bộ mã lưu bằng Git, đẩy lên GitHub. Mỗi tính năng là một điểm lưu có ghi chú và ngày giờ. Chúng em đã đặt nhãn bản ổn định ban-on-dinh-2026-12-09 và đẩy lên GitHub. Nếu bản mới lỗi trong ngày thi, chúng em chọn lại bản cũ trên Vercel bằng Instant Rollback, hoặc hoàn tác bằng Git.</p></div>
 </section>
 <!-- ============ Q94 ============ -->
 <section class="q">
@@ -497,29 +512,29 @@ section.q.pb{margin-top:0}
 <div class="qtext">Nếu dịch vụ AI thay đổi mô hình, ngừng cung cấp hoặc thay đổi chính sách, website có tiếp tục hoạt động được không?</div>
 <div class="goodtip">Dấu hiệu câu trả lời tốt: Có kiến trúc tách phần AI khỏi chức năng cốt lõi và phương án dự phòng.</div>
 <span class="st st-yes">Đã làm, có bằng chứng thật khi AI hỏng</span>
-<div class="concept"><h4>Khái niệm cần biết</h4>
-<p>Kiến trúc tốt giống ngôi nhà có <b>cầu dao riêng</b> cho từng phòng: một phòng mất điện, cả nhà không tối. <b>Tách phần AI</b> khỏi phần lõi nghĩa là AI hỏng thì game vẫn chạy. <b>Dự phòng</b> (fallback) là phương án B tự bật lên.</p></div>
+<div class="chot"><h4>Câu chốt</h4><p>AI là một mô-đun riêng. AI hỏng thì game, tính điểm và thử thách vẫn chạy. Hạt Bắp chuyển sang câu soạn sẵn.</p></div>
+<div class="vd"><h4>Ví dụ dễ hiểu</h4><p>Giống nhà có cầu dao riêng cho từng phòng: một phòng mất điện, cả nhà không tối.</p></div>
 </div>
 <figure><svg class="dg" viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B6B6B"/></marker></defs><rect x="5" y="5" width="345" height="195" rx="14" fill="none" stroke="#3CB371" stroke-width="2" stroke-dasharray="7 5"/><text x="17" y="23" text-anchor="start" font-size="12" font-weight="800" fill="#3CB371">LÕI WEBSITE: chạy được không cần AI</text><rect x="20" y="35" width="150" height="52" rx="10" fill="#EAF7F0" stroke="#3CB371" stroke-width="2"/><text x="95.0" y="57.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">4 trò chơi</text><text x="95.0" y="73.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">và tự đánh giá</text><rect x="185" y="35" width="150" height="52" rx="10" fill="#EAF7F0" stroke="#3CB371" stroke-width="2"/><text x="260.0" y="57.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Tính điểm</text><text x="260.0" y="73.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">scoring.js</text><rect x="20" y="105" width="150" height="52" rx="10" fill="#EAF7F0" stroke="#3CB371" stroke-width="2"/><text x="95.0" y="127.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Kế hoạch +</text><text x="95.0" y="143.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">thử thách 21 ngày</text><rect x="185" y="105" width="150" height="52" rx="10" fill="#EAF7F0" stroke="#3CB371" stroke-width="2"/><text x="260.0" y="127.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Sổ nhớ trên máy</text><text x="260.0" y="143.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">localStorage</text><text x="177" y="185" text-anchor="middle" font-size="11" font-weight="800" fill="#2E9159">Không file nào ở đây import mã AI</text><rect x="395" y="5" width="300" height="195" rx="14" fill="none" stroke="#E07F00" stroke-width="2" stroke-dasharray="7 5"/><text x="407" y="23" text-anchor="start" font-size="12" font-weight="800" fill="#E07F00">MÔ-ĐUN AI: tách riêng, thay được</text><rect x="410" y="35" width="270" height="52" rx="10" fill="#FFF3DC" stroke="#E07F00" stroke-width="2"/><text x="545.0" y="57.4" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">api/coach.js + _coachPrompt.js</text><text x="545.0" y="73.7" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">nhà cung cấp đặt ở biến môi trường</text><rect x="410" y="108" width="130" height="74" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="2"/><text x="475.0" y="133.3" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">AI chính</text><text x="475.0" y="149.6" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">DeepSeek</text><text x="475.0" y="165.8" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">mặc định</text><rect x="550" y="108" width="130" height="74" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="2" stroke-dasharray="6 4"/><text x="615.0" y="126.7" text-anchor="middle" font-size="12" font-weight="800" fill="#3D3D3D">AI thứ hai</text><text x="615.0" y="141.7" text-anchor="middle" font-size="11" font-weight="600" fill="#3D3D3D">tùy chọn</text><text x="615.0" y="156.7" text-anchor="middle" font-size="11" font-weight="600" fill="#3D3D3D">(thử trước</text><text x="615.0" y="171.7" text-anchor="middle" font-size="11" font-weight="600" fill="#3D3D3D">bản soạn sẵn)</text><path d="M350 62 L395 62" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a6)"/><text x="372" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6B6B6B">hỏi</text><path d="M475 87 L475 108" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a6)"/><path d="M615 87 L615 108" fill="none" stroke="#6B6B6B" stroke-width="2.2" marker-end="url(#a6)"/><path d="M177 200 L177 225" fill="none" stroke="#F25C54" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#a6)"/><rect x="10" y="225" width="680" height="65" rx="10" fill="#FFF8EC" stroke="#E07F00" stroke-width="2"/><text x="350.0" y="253.9" text-anchor="middle" font-size="13" font-weight="800" fill="#3D3D3D">Nếu AI lỗi, hết tiền hoặc đổi chính sách: Hạt Bắp dùng câu soạn sẵn (content.js)</text><text x="350.0" y="270.2" text-anchor="middle" font-size="12" font-weight="600" fill="#3D3D3D">Điểm, kế hoạch, thử thách vẫn chạy bình thường. Chỉ phần chat bớt thông minh.</text></svg>
 <p class="cap">Hình 5. Phần AI nằm riêng. Nếu hỏng, chỉ phần chat bớt thông minh.</p></figure>
 
-<div class="real"><h4>Website của mình làm thế nào</h4>
+<div class="real"><h4>Chỉ vào code (khi bị hỏi)</h4>
 <ul>
-<li><b>Lõi không cần AI:</b> <code>scoring.js</code>, <code>challenge.js</code>, các trò chơi, kế hoạch không import mã AI. Chỉ màn chat (<code>Coach.jsx</code>) dùng <code>coach.js</code>.</li>
-<li><b>Chọn nhà cung cấp bằng cài đặt, không sửa mã:</b> <code>getProviders</code> (<code>api/coach.js</code> dòng 192-205) đọc các biến môi trường <code>COACH_API_URL</code>, <code>COACH_MODEL</code> (mặc định DeepSeek). Có thể thêm <b>nhà cung cấp thứ hai</b> bằng <code>COACH_FALLBACK_API_URL</code>, <code>COACH_FALLBACK_API_KEY</code>, <code>COACH_FALLBACK_MODEL</code>: máy chủ thử bên thứ nhất, hỏng thì thử bên thứ hai (vòng lặp dòng 184), rồi mới dùng câu soạn sẵn. Luật của Hạt Bắp nằm riêng ở <code>_coachPrompt.js</code>.</li>
-<li><b>Dự phòng cuối:</b> không có key, AI lỗi hay quá giờ đều dẫn tới <code>{ fallback: true }</code> ở <code>src/lib/coach.js</code>, rồi hiện câu soạn sẵn (<code>content.js</code> dòng 393). Hết lượt (429) thì hiện lời "Hạt Bắp đang bận quá". Mất mạng thì báo ngay (<code>coach.js</code> dòng 28).</li>
-<li><b>Bằng chứng thật (09/12/2026):</b> khi đo, tài khoản DeepSeek từng <b>hết số dư</b> (HTTP 402), nên <b>mọi lần gọi AI đều thất bại</b>. Website vẫn chạy bình thường và Hạt Bắp trả lời bằng câu soạn sẵn. Đó là tình huống "dịch vụ AI ngừng cung cấp" ngoài đời thật. Sau khi nạp lại, AI trả lời bình thường (số đo ở Câu 95).</li>
+<li><b>Lõi không cần AI:</b> <code>scoring.js</code>, <code>challenge.js</code>, các trò chơi, kế hoạch không import mã AI. Chỉ màn chat <code>Coach.jsx</code> dùng <code>app/src/lib/coach.js</code>.</li>
+<li><b>Đổi nhà cung cấp bằng cài đặt:</b> <code>getProviders</code> (<code>app/api/coach.js</code> dòng 192-205) đọc <code>COACH_API_URL</code>, <code>COACH_MODEL</code> (mặc định DeepSeek). Thêm nhà thứ hai bằng <code>COACH_FALLBACK_API_URL</code>, <code>COACH_FALLBACK_API_KEY</code>, <code>COACH_FALLBACK_MODEL</code>. Máy chủ thử bên thứ nhất, hỏng thì thử bên thứ hai (vòng lặp dòng 184), rồi mới dùng câu soạn sẵn. Luật của Hạt Bắp ở <code>_coachPrompt.js</code>.</li>
+<li><b>Dự phòng cuối:</b> không có key, AI lỗi hoặc quá giờ đều trả <code>{ fallback: true }</code> ở <code>app/src/lib/coach.js</code>, rồi hiện câu soạn sẵn (<code>app/src/lib/content.js</code> dòng 393). Hết lượt (429): "Hạt Bắp đang bận quá". Mất mạng: báo ngay (<code>app/src/lib/coach.js</code> dòng 28).</li>
+<li><b>Bằng chứng thật (09/12/2026):</b> tài khoản DeepSeek từng <b>hết số dư</b> (HTTP 402), mọi lần gọi AI đều thất bại. Website vẫn chạy, Hạt Bắp trả lời bằng câu soạn sẵn. Sau khi nạp lại, AI trả lời bình thường (số đo ở Câu 95).</li>
 </ul></div>
 
-<div class="todo"><h4>Giới hạn còn lại (hãy nói thật)</h4>
+<div class="todo"><h4>Giới hạn còn lại</h4>
 <ul>
-<li>Nhà cung cấp AI thứ hai <b>là tùy chọn, chưa được cài</b> (cần có tài khoản và key của nhà thứ hai).</li>
-<li>Câu soạn sẵn còn ít (3 câu cho nút gợi ý và 1 câu chung), nên chat khi dự phòng kém thông minh hơn.</li>
-<li>Gửi ảnh phụ thuộc mô hình có hỗ trợ ảnh hay không (<code>coach.js</code> dòng 155-158); mô hình mới không hỗ trợ thì chỉ phần ảnh lỗi.</li>
+<li>Nhà cung cấp AI thứ hai <b>là tùy chọn, chưa cài</b>. Cần có tài khoản và key của nhà thứ hai.</li>
+<li>Câu soạn sẵn còn ít: 3 câu cho nút gợi ý và 1 câu chung. Khi dự phòng, chat kém thông minh hơn.</li>
+<li>Gửi ảnh phụ thuộc mô hình có hỗ trợ ảnh (<code>app/api/coach.js</code> dòng 163-167). Mô hình mới không hỗ trợ thì chỉ phần ảnh lỗi.</li>
 </ul></div>
 
-<div class="say"><h4>Câu trả lời mẫu (30 giây)</h4>
-<p>"AI chỉ là một mô-đun riêng. Tính điểm, trò chơi, kế hoạch và thử thách 21 ngày không phụ thuộc AI. Chúng em còn gặp thật: khi kiểm thử, tài khoản AI từng hết số dư nên mọi lần gọi lỗi, nhưng website vẫn chạy và Hạt Bắp chuyển sang câu trả lời soạn sẵn. Đổi nhà cung cấp chỉ cần đổi biến cài đặt, và có thể khai báo thêm một nhà cung cấp dự phòng thứ hai mà không sửa game."</p></div>
+<div class="say"><h4>Nói 30 giây</h4>
+<p>AI chỉ là một mô-đun riêng. Tính điểm, trò chơi, kế hoạch và thử thách 21 ngày không phụ thuộc AI. Chúng em còn gặp thật: khi kiểm thử, tài khoản AI hết số dư nên mọi lần gọi lỗi. Website vẫn chạy, Hạt Bắp chuyển sang câu soạn sẵn. Đổi nhà cung cấp chỉ cần đổi biến cài đặt. Chúng em cũng có thể khai báo thêm nhà cung cấp dự phòng mà không sửa game.</p></div>
 </section>
 <!-- ============ Q95 ============ -->
 <section class="q">
@@ -528,22 +543,22 @@ section.q.pb{margin-top:0}
 <div class="qtext">Nhóm có đo thời gian phản hồi, tỉ lệ lỗi và khả năng chịu tải của website chưa? Kết quả kiểm thử cụ thể là gì?</div>
 <div class="goodtip">Dấu hiệu câu trả lời tốt: Có số liệu kiểm thử thay vì chỉ khẳng định website chạy tốt.</div>
 <span class="st st-yes">Đã làm, có số liệu thật trên bản đang chạy</span>
-<div class="concept"><h4>Khái niệm cần biết</h4>
-<p><b>Thời gian phản hồi</b> (độ trễ): bấm xong chờ bao lâu. <b>TTFB</b> (time to first byte): chờ bao lâu thì có chữ đầu tiên của câu trả lời. <b>FCP</b>: lúc trang hiện nội dung đầu tiên. <b>Tỉ lệ lỗi</b>: trong 100 lần dùng, bao nhiêu lần hỏng. <b>Chịu tải</b>: nhiều người dùng cùng lúc mà vẫn ổn. Giống đo thời gian chạy 100 m: phải có <b>con số</b>, không phải "em chạy nhanh lắm".</p></div>
+<div class="chot"><h4>Câu chốt</h4><p>Có số đo thật trên website đang chạy: 10 câu liên tiếp và 15 người cùng lúc đều được AI trả lời thật, 0 lỗi. Mới là thử tải nhỏ.</p></div>
+<div class="vd"><h4>Ví dụ dễ hiểu</h4><p>Giống đo thời gian chạy 100 m: phải có con số, không phải "em chạy nhanh lắm".</p></div>
 </div>
 
 <div class="real"><h4>A. Đo trên website thật (ngày 10/12/2026)</h4>
-<p class="small"><b>Điều kiện đo:</b> địa chỉ thật <code>nao-bong-ngo.vercel.app</code>, internet thật, từ một laptop ở Việt Nam. Dịch vụ AI đã nạp lại tiền và trả lời thật.</p>
+<p class="small"><b>Điều kiện:</b> địa chỉ thật <code>nao-bong-ngo.vercel.app</code>, internet thật, một laptop ở Việt Nam. AI đã nạp lại tiền và trả lời thật. TTFB là thời gian chờ chữ đầu tiên.</p>
 <table class="mini">
 <tr><th>Phép đo</th><th>Kết quả</th></tr>
-<tr><td><b>Hạt Bắp, 10 câu hỏi liên tiếp</b></td><td><b>10/10 trả lời thật từ AI</b>, 0 lần dùng câu soạn sẵn. Tỉ lệ lỗi <b>0/10</b>.</td></tr>
+<tr><td><b>Hạt Bắp, 10 câu liên tiếp</b></td><td><b>10/10 trả lời thật từ AI</b>, 0 lần dùng câu soạn sẵn. Tỉ lệ lỗi <b>0/10</b>.</td></tr>
 <tr><td>Chờ chữ đầu tiên (TTFB), 10 câu</td><td>trung vị 1016 ms (760 đến 1423 ms)</td></tr>
 <tr><td>Nhận đủ câu trả lời, 10 câu</td><td>trung vị 1830 ms, lâu nhất 2737 ms</td></tr>
-<tr><td><b>15 người dùng cùng lúc</b> (mỗi người tải trang rồi hỏi Hạt Bắp một câu, mỗi người một mã riêng)</td><td><b>15/15 trả lời thật, 0 lỗi</b>. Tải trang trung vị 273 ms. TTFB trung vị 1551 ms (lâu nhất 1798 ms). Đủ câu trả lời trung vị 2317 ms (lâu nhất 3427 ms). Cả đợt xong trong 3,7 giây.</td></tr>
+<tr><td><b>15 người dùng cùng lúc</b> (mỗi người tải trang rồi hỏi một câu, mỗi người một mã riêng)</td><td><b>15/15 trả lời thật, 0 lỗi</b>. Tải trang trung vị 273 ms. TTFB trung vị 1551 ms (lâu nhất 1798 ms). Đủ câu trung vị 2317 ms (lâu nhất 3427 ms). Cả đợt xong trong 3,7 giây.</td></tr>
 </table></div>
 
 <div class="real"><h4>B. Đo giả lập trên laptop (ngày 09/12/2026)</h4>
-<p class="small"><b>Điều kiện đo:</b> laptop Intel i7-10700, Chrome 158 chạy ẩn điều khiển bằng chương trình, bản đóng gói chạy trên localhost, tải lần đầu, 5 lần, ghi trung vị (nhỏ nhất đến lớn nhất). <b>Đây là giả lập, không phải điện thoại thật.</b></p>
+<p class="small"><b>Điều kiện:</b> laptop Intel i7-10700, Chrome 158 chạy ẩn điều khiển bằng chương trình, bản đóng gói trên localhost, tải lần đầu, 5 lần, ghi trung vị (nhỏ nhất đến lớn nhất). <b>Đây là giả lập, không phải điện thoại thật.</b> FCP là lúc trang hiện nội dung đầu tiên.</p>
 <table class="mini">
 <tr><th>Phép đo</th><th>Máy tính (không giới hạn)</th><th>Điện thoại tầm trung giả lập</th></tr>
 <tr><td>Hồ sơ</td><td>Mặc định</td><td>360×740, CPU chậm 4 lần, trễ mạng 150 ms, 1,6 Mbps</td></tr>
@@ -557,26 +572,26 @@ section.q.pb{margin-top:0}
 <tr><td>Vào lại trang (service worker), hồ sơ điện thoại</td><td>Lần 2 khoảng 121 đến 133 ms; lần 3 khoảng 41 ms; 0 byte tải từ mạng</td></tr>
 <tr><td>Responsive</td><td>153 phép kiểm tra (17 màn × 9 độ rộng): không tràn ngang, không chữ dưới 12 px</td></tr>
 <tr><td>Cắt mạng sau lần vào đầu, tải lại</td><td>App tải đầy đủ, hiện thanh offline, thanh biến mất khi có mạng</td></tr>
-<tr><td>Giới hạn tần suất: 25 yêu cầu nhanh từ một mã</td><td>20 yêu cầu đầu được nhận, 5 yêu cầu cuối lỗi 429</td></tr>
+<tr><td>Giới hạn tần suất: 25 yêu cầu nhanh từ một mã</td><td>20 đầu được nhận, 5 cuối lỗi 429</td></tr>
 <tr><td>Kiểm thử tự động</td><td>225 bài, 8 tệp, đều đạt (chỉ kiểm logic)</td></tr>
 </table></div>
 
-<div class="todo"><h4>Giới hạn của các phép đo (hãy nói thẳng)</h4>
+<div class="todo"><h4>Giới hạn còn lại</h4>
 <ul>
-<li>Phép đo A làm từ <b>một laptop</b>, 10 câu liên tiếp và <b>15 người dùng cùng lúc</b>. Đây là thử tải nhỏ, chưa phải hàng trăm người. Nhóm cũng cố ý không dội yêu cầu tự động vào đường AI vì tốn tiền.</li>
-<li>Số đo ở điện thoại (phần B) là <b>giả lập trên laptop</b>, không thay được số đo trên điện thoại thật.</li>
+<li>Phép đo A làm từ <b>một laptop</b>: 10 câu liên tiếp và <b>15 người cùng lúc</b>. Đây là thử tải nhỏ, chưa phải hàng trăm người. Nhóm cố ý không dội yêu cầu tự động vào đường AI vì tốn tiền.</li>
+<li>Số đo điện thoại (phần B) là <b>giả lập trên laptop</b>, không thay được số đo trên điện thoại thật.</li>
 </ul></div>
 
-<div class="say"><h4>Câu trả lời mẫu (30 giây)</h4>
-<p>"Có. Trên website thật, chúng em hỏi Hạt Bắp 10 câu liên tiếp: cả 10 đều được AI trả lời thật, không lỗi nào, chữ đầu tiên hiện sau khoảng 1 giây và đủ câu sau khoảng 1,8 giây. Khi cho 15 người dùng cùng lúc, cả 15 đều trả lời thật, 0 lỗi, mất khoảng 2,3 giây, và cả đợt xong trong 3,7 giây. Tải trang khoảng 0,27 giây. Chúng em cũng giả lập điện thoại tầm trung với CPU chậm và mạng 1,6 Mbps: trang hiện sau khoảng 1,3 giây. Chúng em biết đây mới là thử tải nhỏ, chưa phải hàng trăm người."</p></div>
+<div class="say"><h4>Nói 30 giây</h4>
+<p>Có ạ. Trên website thật, chúng em hỏi Hạt Bắp 10 câu liên tiếp. Cả 10 câu đều được AI trả lời thật, không lỗi nào. Chữ đầu tiên hiện sau khoảng 1 giây, đủ câu sau khoảng 1,8 giây. Với 15 người cùng lúc, cả 15 đều trả lời thật, 0 lỗi, mất khoảng 2,3 giây, cả đợt xong trong 3,7 giây. Tải trang khoảng 0,27 giây. Giả lập điện thoại tầm trung, CPU chậm, mạng 1,6 Mbps: trang hiện sau khoảng 1,3 giây. Chúng em biết đây mới là thử tải nhỏ, chưa phải hàng trăm người.</p></div>
 </section>
 
 <!-- ============ Summary & checklist ============ -->
-<section class="q pb">
+<section class="q">
 <h2><span class="num">&#10003;</span>Tóm tắt trung thực: đã có gì, còn thiếu gì</h2>
 <table class="sum">
 <tr><th>Câu</th><th>Nội dung</th><th>Tình trạng</th><th>Giới hạn còn lại</th></tr>
-<tr><td>86</td><td>Tính điểm ở đâu</td><td class="y">Đã làm</td><td>Chạy ở trình duyệt, người dùng sửa được điểm của chính mình</td></tr>
+<tr><td>86</td><td>Tính điểm ở đâu</td><td class="y">Đã làm</td><td>Chạy ở trình duyệt, tự sửa điểm của mình được</td></tr>
 <tr><td>87</td><td>Kiểm tra đầu vào</td><td class="y">Đã làm</td><td>Sheet không xác thực người gửi</td></tr>
 <tr><td>88</td><td>Bảo vệ API key</td><td class="y">Đã làm</td><td>Không</td></tr>
 <tr><td>89</td><td>Dữ liệu, truy cập, xóa</td><td class="y">Đã làm</td><td>Nhật ký của Vercel và AI ngoài tầm kiểm soát</td></tr>
@@ -590,13 +605,13 @@ section.q.pb{margin-top:0}
 
 <h3 style="margin:5mm 0 2.5mm">Việc cần làm trước ngày thi</h3>
 <ul class="check big">
-<li><i></i><span><b>Luyện nói:</b> mỗi bạn tự nói lại câu trả lời mẫu của cả 10 câu bằng lời của mình, không đọc thuộc.</span></li>
+<li><i></i><span><b>Luyện nói:</b> mỗi bạn nói lại câu chốt và phần "Nói 30 giây" của cả 10 câu bằng lời của mình.</span></li>
 <li><i></i><span><b>Câu 90:</b> điền tên các điện thoại thật đã thử vào bảng. Chỉ ghi máy thật đã dùng.</span></li>
-<li><i></i><span><b>Chuẩn bị F12:</b> luyện cách chứng minh "không có key trong trình duyệt" (Câu 88) và mở sẵn <code>scoring.js</code>, <code>coach.js</code> (Câu 86, 92).</span></li>
+<li><i></i><span><b>Chuẩn bị F12:</b> luyện cách chứng minh "không có key trong trình duyệt" (Câu 88) và mở sẵn <code>app/src/lib/scoring.js</code> và <code>app/api/coach.js</code> (Câu 86, 92).</span></li>
 <li><i></i><span><b>Tùy chọn (Câu 94):</b> cài thêm một nhà cung cấp AI thứ hai bằng ba biến <code>COACH_FALLBACK_*</code> nếu muốn có dự phòng AI thật.</span></li>
 <li><i></i><span><b>Tùy chọn (Câu 93):</b> diễn tập Instant Rollback trên Vercel một lần và không sửa mã 1 đến 2 ngày trước thi.</span></li>
 </ul>
-<div style="display:flex;align-items:center;gap:4mm;margin-top:4mm"><svg width="60" height="60"><use href="#m-proud"/></svg><p style="margin:0"><b>Nhớ:</b> nói đúng những gì đã làm, nói rõ những giới hạn còn lại. Giám khảo thường quý sự trung thực hơn một câu trả lời hoàn hảo.</p></div>
+<div style="display:flex;align-items:center;gap:4mm;margin-top:4mm"><svg width="60" height="60"><use href="#m-proud"/></svg><p style="margin:0"><b>Nhớ:</b> nói đúng những gì đã làm, nói rõ những giới hạn còn lại. Thầy cô giám khảo thường quý sự trung thực hơn một câu trả lời hoàn hảo.</p></div>
 </section>
 
 </body></html>
