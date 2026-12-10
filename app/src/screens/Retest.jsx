@@ -1,7 +1,7 @@
 import Button from '../components/Button.jsx'
 import Mascot from '../components/Mascot.jsx'
 import PopcornBg from '../components/PopcornBg.jsx'
-import { retest as c } from '../content.js'
+import { retest as c } from '../lib/content.js'
 
 export default function Retest({ onNext, onBack }) {
   return (

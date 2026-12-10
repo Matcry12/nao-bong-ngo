@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import Button from '../components/Button.jsx'
 import Mascot from '../components/Mascot.jsx'
 import PopcornBg from '../components/PopcornBg.jsx'
-import { content, resume, info } from '../content.js'
+import { content, resume, info } from '../lib/content.js'
 
 // saved: null | 'active' | 'finished'
 export default function Start({ onNext, saved, onResume, onRestart, onSecret, consentOn, onSettings }) {

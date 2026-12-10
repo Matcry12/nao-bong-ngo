@@ -1,4 +1,4 @@
-import { content } from '../content.js'
+import { content } from '../lib/content.js'
 
 export default function ProgressBar({ value, onClose }) {
   return (

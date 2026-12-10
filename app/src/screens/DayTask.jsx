@@ -2,8 +2,8 @@ import { useState } from 'react'
 import Button from '../components/Button.jsx'
 import Mascot from '../components/Mascot.jsx'
 import PopcornBg from '../components/PopcornBg.jsx'
-import { dayTask as c } from '../content.js'
-import { weekOf } from '../challenge.js'
+import { dayTask as c } from '../lib/content.js'
+import { weekOf } from '../lib/challenge.js'
 
 export default function DayTask({ day, text, atRisk = false, onDone, onNotYet, onTell, onBack }) {
   const [celebrate, setCelebrate] = useState(false)

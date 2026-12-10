@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Button from '../components/Button.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
-import { SCHOOLS, info as c } from '../content.js'
+import { SCHOOLS, info as c } from '../lib/content.js'
 
 export default function Info({ code, initial, settings, onDone, onSkip, onClose }) {
   const [school, setSchool] = useState(initial?.info?.school ?? '')

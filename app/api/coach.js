@@ -1,5 +1,5 @@
 // Vercel serverless proxy for the AI coach. The key only lives in process.env.
-import { detectCrisis } from '../src/coachSafety.js'
+import { detectCrisis } from '../src/lib/coachSafety.js'
 import { SYSTEM_PROMPT } from './_coachPrompt.js'
 
 const CRISIS_MARK = '[[CRISIS]]'

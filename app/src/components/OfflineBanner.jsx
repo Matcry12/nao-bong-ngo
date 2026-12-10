@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { coach } from '../content.js'
+import { coach } from '../lib/content.js'
 
 const isOffline = () => typeof navigator !== 'undefined' && navigator.onLine === false
 

@@ -11,7 +11,7 @@ Deadline: < 1 week. Language: Vietnamese only.
 - Mobile-first web app, opened by QR/link. Works on laptop too.
 - React + Vite, deployed on Vercel or GitHub Pages.
 - Later: PWA (manifest + offline), then APK via Capacitor if needed. Same code.
-- All text in one file `src/content.js` (team edits wording there, no code changes).
+- All text in one file `src/lib/content.js` (team edits wording there, no code changes).
 
 ## 3. Flow
 Start → (optional info: school, grade, gender) → Level 1 (4 games + 5 items, ~4 min) → Result → Level 2 (8 scenarios, ~4 min) → Plan card + 21-day challenge → (opt-in upload).

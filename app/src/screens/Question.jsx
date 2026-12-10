@@ -3,7 +3,7 @@ import Button from '../components/Button.jsx'
 import ChoiceCard from '../components/ChoiceCard.jsx'
 import FeedbackBanner from '../components/FeedbackBanner.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
-import { content } from '../content.js'
+import { content } from '../lib/content.js'
 
 export default function Question({ index, onAnswer, onClose }) {
   const questions = content.read.questions

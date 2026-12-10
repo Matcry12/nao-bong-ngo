@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Button from '../components/Button.jsx'
 import ChoiceCard from '../components/ChoiceCard.jsx'
 import ScenarioArt from '../components/ScenarioArt.jsx'
-import { content, level2, scenarios } from '../content.js'
+import { content, level2, scenarios } from '../lib/content.js'
 
 export default function Scenario({ index, onAnswer, onClose }) {
   const s = scenarios[index]

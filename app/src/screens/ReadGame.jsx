@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from '../components/Button.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
-import { content } from '../content.js'
-import { SPEED } from '../speed.js'
+import { content } from '../lib/content.js'
+import { SPEED } from '../lib/speed.js'
 
 const MAX_SECONDS = 60
 const NOTIF_VISIBLE = Math.max(4, 1.5 * SPEED) // game-seconds

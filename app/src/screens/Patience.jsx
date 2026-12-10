@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from '../components/Button.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
-import { content } from '../content.js'
-import { SPEED } from '../speed.js'
+import { content } from '../lib/content.js'
+import { SPEED } from '../lib/speed.js'
 
 export default function Patience({ progress, onFinish, onClose }) {
   const c = content.patience

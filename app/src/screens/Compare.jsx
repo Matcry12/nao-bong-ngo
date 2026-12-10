@@ -1,7 +1,7 @@
 import Button from '../components/Button.jsx'
 import Mascot from '../components/Mascot.jsx'
-import { compare as c, content } from '../content.js'
-import { compare as compareState } from '../challenge.js'
+import { compare as c, content } from '../lib/content.js'
+import { compare as compareState } from '../lib/challenge.js'
 
 const KEYS = ['focus', 'patience', 'switchUrge', 'phone']
 

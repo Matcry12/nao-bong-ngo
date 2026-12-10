@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Button from '../components/Button.jsx'
 import ChoiceCard from '../components/ChoiceCard.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
-import { content } from '../content.js'
+import { content } from '../lib/content.js'
 
 export default function SelfReport({ index, progress, onAnswer, onClose }) {
   const c = content.self

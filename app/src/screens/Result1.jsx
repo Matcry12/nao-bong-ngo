@@ -1,8 +1,8 @@
 import Button from '../components/Button.jsx'
 import Mascot from '../components/Mascot.jsx'
 import PopcornBg from '../components/PopcornBg.jsx'
-import { content } from '../content.js'
-import { levelFor } from '../scoring.js'
+import { content } from '../lib/content.js'
+import { levelFor } from '../lib/scoring.js'
 
 const COLORS = { low: 'var(--correct-dark)', medium: 'var(--warn-dark)', high: 'var(--danger-dark)' }
 

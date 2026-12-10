@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Mascot from '../components/Mascot.jsx'
 import RichText from '../components/RichText.jsx'
-import { coach } from '../content.js'
-import { askCoach } from '../coach.js'
-import { prepareImage } from '../coachImage.js'
-import { createLimiter } from '../coachSafety.js'
+import { coach } from '../lib/content.js'
+import { askCoach } from '../lib/coach.js'
+import { prepareImage } from '../lib/coachImage.js'
+import { createLimiter } from '../lib/coachSafety.js'
 
 function makeLimiter() {
   try { return createLimiter({ storage: window.localStorage }) } catch { return null }

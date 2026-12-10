@@ -20,12 +20,12 @@ import Compare from './screens/Compare.jsx'
 import Info from './screens/Info.jsx'
 import Demo from './screens/Demo.jsx'
 import OfflineBanner from './components/OfflineBanner.jsx'
-import { getClientId, loadConsent, saveConsent, buildRow, sendOrQueue, flushOutbox } from './research.js'
-import { loadProgress, saveProgress, clearProgress, ROUND_SCREENS } from './progress.js'
-import { SPEED } from './speed.js'
-import { toDateKey, createChallenge, tasksFor, nextDay, streakAtRisk, completeDay, recordRetest, TOTAL_DAYS, loadChallenge, saveChallenge, clearChallenge } from './challenge.js'
-import { content, level2, challengeEnd, scenarios, reasonSolutions, barSolutions, SOLUTIONS, REASON_LABELS, GROUP_LABELS } from './content.js'
-import { readGameRisk, patienceRisk, skipRisk, phoneDownRisk, selfReportScore, totalScore, breakdown, tallyReasons, topReasons, worstBar, buildPlan, levelFor } from './scoring.js'
+import { getClientId, loadConsent, saveConsent, buildRow, sendOrQueue, flushOutbox } from './lib/research.js'
+import { loadProgress, saveProgress, clearProgress, ROUND_SCREENS } from './lib/progress.js'
+import { SPEED } from './lib/speed.js'
+import { toDateKey, createChallenge, tasksFor, nextDay, streakAtRisk, completeDay, recordRetest, TOTAL_DAYS, loadChallenge, saveChallenge, clearChallenge } from './lib/challenge.js'
+import { content, level2, challengeEnd, scenarios, reasonSolutions, barSolutions, SOLUTIONS, REASON_LABELS, GROUP_LABELS } from './lib/content.js'
+import { readGameRisk, patienceRisk, skipRisk, phoneDownRisk, selfReportScore, totalScore, breakdown, tallyReasons, topReasons, worstBar, buildPlan, levelFor } from './lib/scoring.js'
 
 const QCOUNT = content.read.questions.length
 const NSELF = content.self.items.length

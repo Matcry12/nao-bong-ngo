@@ -16,7 +16,7 @@ Làm theo đúng thứ tự sau. Không cần biết lập trình, chỉ cần l
 
 ## 3. Dán mã
 
-1. Mở tệp `apps-script/sheet.gs` trong thư mục dự án này.
+1. Mở tệp `app/apps-script/sheet.gs` trong thư mục dự án này.
 2. Sao chép **toàn bộ** nội dung.
 3. Dán vào ô soạn mã trong Apps Script (thay cho đoạn mã vừa xoá).
 4. Bấm biểu tượng **Save** (lưu) hoặc nhấn `Ctrl + S`.

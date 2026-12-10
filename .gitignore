@@ -8,3 +8,5 @@ dist/
 !docs/**/*.pdf
 *.zip
 docs/design/_runtime/
+# local-only source materials (reports, poster, survey data)
+materials/

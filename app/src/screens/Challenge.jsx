@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import Button from '../components/Button.jsx'
-import { challenge as c, SOLUTIONS } from '../content.js'
-import { tasksFor, nextDay, canPlay, TOTAL_DAYS } from '../challenge.js'
+import { challenge as c, SOLUTIONS } from '../lib/content.js'
+import { tasksFor, nextDay, canPlay, TOTAL_DAYS } from '../lib/challenge.js'
 
 const SHIFT = [0, 40, 60, 40, 0, -40, -60]
 

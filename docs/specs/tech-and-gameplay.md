@@ -1,6 +1,6 @@
 # Tech stack & Gameplay — "Não bỏng ngô"
 
-Related: [spec.md](spec.md) · [design-requirements.md](design-requirements.md) · mockup [ui-draft-v2.pdf](mockup/ui-draft-v2.pdf)
+Related: [spec.md](spec.md) · [design-requirements.md](design-requirements.md) · mockup [ui-draft-v2.pdf](../design/mockup/ui-draft-v2.pdf)
 
 ---
 
@@ -12,8 +12,8 @@ Related: [spec.md](spec.md) · [design-requirements.md](design-requirements.md) 
 | Screens | One `screen` state ("start" → "game1" → … → "plan"), **no router** | A game is a sequence; a simple switch is enough. |
 | Styling | Plain CSS + variables from design doc §3 | No framework to learn; tokens in one file `theme.css`. |
 | Mascot & icons | Inline SVG React components | Crisp on every phone, mood = a prop (`<Mascot mood="popped"/>`). |
-| Text content | `src/content.js` | All Vietnamese text in one place; team edits without touching code. |
-| Scoring | `src/scoring.js`, pure functions | Easy to test and tune thresholds. |
+| Text content | `src/lib/content.js` | All Vietnamese text in one place; team edits without touching code. |
+| Scoring | `src/lib/scoring.js`, pure functions | Easy to test and tune thresholds. |
 | Saving progress | `localStorage` | No login, no database. |
 | Research data | Google Sheet + Apps Script (`doPost`) | Free; opt-in, anonymous rows. |
 | AI coach | Vercel serverless function `api/coach.js` → **DeepSeek API** (`deepseek-chat`) | The key stays on the server (Vercel env var `DEEPSEEK_API_KEY`), never in the browser. |
