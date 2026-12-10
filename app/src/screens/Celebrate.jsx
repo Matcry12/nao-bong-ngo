@@ -1,7 +1,7 @@
 import Button from '../components/Button.jsx'
 import Mascot from '../components/Mascot.jsx'
 import PopcornBg from '../components/PopcornBg.jsx'
-import { level2 } from '../content.js'
+import { level2 } from '../lib/content.js'
 
 export default function Celebrate({ onNext, data }) {
   const c = data ?? level2.celebrate

@@ -1,5 +1,5 @@
 import Button from '../components/Button.jsx'
-import { content } from '../content.js'
+import { content } from '../lib/content.js'
 
 export default function Result2({ bars, onNext, onBack }) {
   const c = content.result2

@@ -1,5 +1,5 @@
 import Button from './Button.jsx'
-import { content } from '../content.js'
+import { content } from '../lib/content.js'
 
 export default function FeedbackBanner({ right, message, note, onNext }) {
   return (

@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { parseRich } from '../richText.js'
+import { parseRich } from '../lib/richText.js'
 
 function Inline({ tokens }) {
   return tokens.map((k, i) => {

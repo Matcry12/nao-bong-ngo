@@ -238,7 +238,7 @@ section.q.pb{margin-top:0}
 
 <div class="real"><h4>Website của mình làm thế nào</h4>
 <ul>
-<li><b>Tệp tính điểm:</b> <code>app/src/scoring.js</code>. Mỗi trò chơi có một hàm: <code>readGameRisk</code> (dòng 131), <code>patienceRisk</code> (138), <code>skipRisk</code> (142), <code>phoneDownRisk</code> (147); hàm tự đánh giá <code>selfReportScore</code> (151).</li>
+<li><b>Tệp tính điểm:</b> <code>app/src/lib/scoring.js</code>. Mỗi trò chơi có một hàm: <code>readGameRisk</code> (dòng 131), <code>patienceRisk</code> (138), <code>skipRisk</code> (142), <code>phoneDownRisk</code> (147); hàm tự đánh giá <code>selfReportScore</code> (151).</li>
 <li><b>Công thức tổng:</b> <code>totalScore</code> (dòng 157) = 0,6 × trung bình 4 trò + 0,4 × tự đánh giá, làm tròn. <code>levelFor</code> (170) chia mức: dưới 40 Thấp, 40-69 Trung bình, từ 70 Cao.</li>
 <li><b>Nơi gọi:</b> hàm <code>results()</code> trong <code>app/src/App.jsx</code> (dòng 34-44) gom số liệu rồi gọi các hàm trên.</li>
 <li><b>Chạy ở đâu:</b> hoàn toàn <b>trong trình duyệt</b>. Thư mục <code>app/api/</code> (phần máy chủ) chỉ có <code>coach.js</code> cho trợ lý AI và không gọi mã tính điểm nào.</li>
@@ -305,7 +305,7 @@ section.q.pb{margin-top:0}
 <div class="real"><h4>Website của mình làm thế nào</h4>
 <ul>
 <li>Key chỉ được đọc ở <code>app/api/coach.js</code>: hàm <code>getProviders</code> (dòng 192-199) lấy <code>process.env.DEEPSEEK_API_KEY</code>, và hàm <code>tryProvider</code> (dòng 207) dùng nó để gọi AI từ máy chủ.</li>
-<li>Trình duyệt chỉ gọi <code>/api/coach</code> (<code>app/src/coach.js</code>, dòng 34). Tên <code>DEEPSEEK</code> <b>không xuất hiện</b> trong <code>app/src/</code> hay <code>index.html</code>.</li>
+<li>Trình duyệt chỉ gọi <code>/api/coach</code> (<code>app/src/lib/coach.js</code>, dòng 34). Tên <code>DEEPSEEK</code> <b>không xuất hiện</b> trong <code>app/src/</code> hay <code>index.html</code>.</li>
 <li>Công cụ đóng gói Vite chỉ đưa vào trình duyệt các biến bắt đầu bằng <code>VITE_</code>. Biến key <b>không</b> có tiền tố này nên không bị đóng gói.</li>
 <li>Tệp <code>.gitignore</code> bỏ qua mọi tệp <code>.env*</code>. Chỉ <code>app/.env.example</code> được lưu, và nó chỉ có <b>tên biến</b>, giá trị để trống.</li>
 <li><b>Vì sao địa chỉ Sheet công khai mà key AI thì bí mật?</b> Trên Vercel, <code>VITE_SHEET_URL</code> thuộc loại <b>Config</b> vì trình duyệt phải biết địa chỉ này để gửi kết quả (công khai theo thiết kế; được bảo vệ bằng kiểm tra dữ liệu và giới hạn 10 dòng mỗi giờ, xem Câu 87). <code>DEEPSEEK_API_KEY</code> thuộc loại <b>Secret</b>, chỉ máy chủ đọc được và không bao giờ gửi về trình duyệt.</li>
@@ -415,7 +415,7 @@ section.q.pb{margin-top:0}
 <li><b>Lượt chơi dở được lưu:</b> <code>progress.js</code> (<code>saveProgress</code> dòng 12, <code>loadProgress</code> dòng 21, khóa <code>nbn:round:v1</code>), gọi từ <code>App.jsx</code> dòng 74-80 và khôi phục lúc mở (dòng 53-57). Tải lại thì về đúng màn, giữ các câu đã trả lời. Trò chơi có đếm giờ chạy lại từ đầu trò đó.</li>
 <li><b>Tiến độ thử thách:</b> lưu mỗi khi lưu kế hoạch hoặc xong một ngày (<code>challenge.js</code> dòng 183, <code>persist</code> ở <code>App.jsx</code> dòng 112).</li>
 <li><b>Gửi Sheet khi mất mạng:</b> <code>sendOrQueue</code> (<code>research.js</code> dòng 194) xếp dòng chưa gửi được vào hàng chờ trong localStorage (khóa <code>nbn:outbox</code>, tối đa 20, cùng mã và ngày thì thay dòng cũ). <code>flushOutbox</code> (dòng 181) tự gửi lại khi mở app và khi sự kiện <code>online</code> xảy ra (<code>App.jsx</code> dòng 82-91). Chỉ chạy khi học sinh đã đồng ý.</li>
-<li><b>Hạt Bắp khi mất mạng:</b> <code>askCoach</code> (<code>src/coach.js</code> dòng 25-28) thấy offline thì trả ngay thông báo "bạn đang mất mạng". Lỗi hay quá giờ (20 giây, ảnh 30 giây) thì hiện câu soạn sẵn (<code>content.js</code> dòng 393). Đứt giữa chừng thì giữ phần đã nhận.</li>
+<li><b>Hạt Bắp khi mất mạng:</b> <code>askCoach</code> (<code>src/lib/coach.js</code> dòng 25-28) thấy offline thì trả ngay thông báo "bạn đang mất mạng". Lỗi hay quá giờ (20 giây, ảnh 30 giây) thì hiện câu soạn sẵn (<code>content.js</code> dòng 393). Đứt giữa chừng thì giữ phần đã nhận.</li>
 </ul></div>
 
 <div class="todo"><h4>Giới hạn còn lại</h4>
@@ -507,7 +507,7 @@ section.q.pb{margin-top:0}
 <ul>
 <li><b>Lõi không cần AI:</b> <code>scoring.js</code>, <code>challenge.js</code>, các trò chơi, kế hoạch không import mã AI. Chỉ màn chat (<code>Coach.jsx</code>) dùng <code>coach.js</code>.</li>
 <li><b>Chọn nhà cung cấp bằng cài đặt, không sửa mã:</b> <code>getProviders</code> (<code>api/coach.js</code> dòng 192-205) đọc các biến môi trường <code>COACH_API_URL</code>, <code>COACH_MODEL</code> (mặc định DeepSeek). Có thể thêm <b>nhà cung cấp thứ hai</b> bằng <code>COACH_FALLBACK_API_URL</code>, <code>COACH_FALLBACK_API_KEY</code>, <code>COACH_FALLBACK_MODEL</code>: máy chủ thử bên thứ nhất, hỏng thì thử bên thứ hai (vòng lặp dòng 184), rồi mới dùng câu soạn sẵn. Luật của Hạt Bắp nằm riêng ở <code>_coachPrompt.js</code>.</li>
-<li><b>Dự phòng cuối:</b> không có key, AI lỗi hay quá giờ đều dẫn tới <code>{ fallback: true }</code> ở <code>src/coach.js</code>, rồi hiện câu soạn sẵn (<code>content.js</code> dòng 393). Hết lượt (429) thì hiện lời "Hạt Bắp đang bận quá". Mất mạng thì báo ngay (<code>coach.js</code> dòng 28).</li>
+<li><b>Dự phòng cuối:</b> không có key, AI lỗi hay quá giờ đều dẫn tới <code>{ fallback: true }</code> ở <code>src/lib/coach.js</code>, rồi hiện câu soạn sẵn (<code>content.js</code> dòng 393). Hết lượt (429) thì hiện lời "Hạt Bắp đang bận quá". Mất mạng thì báo ngay (<code>coach.js</code> dòng 28).</li>
 <li><b>Bằng chứng thật (09/12/2026):</b> khi đo, tài khoản DeepSeek từng <b>hết số dư</b> (HTTP 402), nên <b>mọi lần gọi AI đều thất bại</b>. Website vẫn chạy bình thường và Hạt Bắp trả lời bằng câu soạn sẵn. Đó là tình huống "dịch vụ AI ngừng cung cấp" ngoài đời thật. Sau khi nạp lại, AI trả lời bình thường (số đo ở Câu 95).</li>
 </ul></div>
 

@@ -1,6 +1,6 @@
 import Button from '../components/Button.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
-import { GROUP_LABELS, REASON_INFO, REASON_LABELS, SOLUTIONS, level2 } from '../content.js'
+import { GROUP_LABELS, REASON_INFO, REASON_LABELS, SOLUTIONS, level2 } from '../lib/content.js'
 
 export default function Plan({ top, plan, onSave, onAsk, onClose, readOnly, onBack }) {
   const c = level2.plan
