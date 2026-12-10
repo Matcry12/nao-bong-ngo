@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import Start from './screens/Start.jsx'
 import GameIntro from './screens/GameIntro.jsx'
 import ReadGame from './screens/ReadGame.jsx'
@@ -19,7 +19,9 @@ import Retest from './screens/Retest.jsx'
 import Compare from './screens/Compare.jsx'
 import Info from './screens/Info.jsx'
 import Demo from './screens/Demo.jsx'
-import { getClientId, loadConsent, saveConsent, buildRow, sendRow } from './research.js'
+import OfflineBanner from './components/OfflineBanner.jsx'
+import { getClientId, loadConsent, saveConsent, buildRow, sendOrQueue, flushOutbox } from './research.js'
+import { loadProgress, saveProgress, clearProgress, ROUND_SCREENS } from './progress.js'
 import { SPEED } from './speed.js'
 import { toDateKey, createChallenge, tasksFor, nextDay, streakAtRisk, completeDay, recordRetest, TOTAL_DAYS, loadChallenge, saveChallenge, clearChallenge } from './challenge.js'
 import { content, level2, challengeEnd, scenarios, reasonSolutions, barSolutions, SOLUTIONS, REASON_LABELS, GROUP_LABELS } from './content.js'
@@ -42,24 +44,50 @@ function results(rec) {
 }
 
 const store = () => { try { return window.localStorage } catch { return null } }
+const anonCode = () => { const st = store(); return st ? getClientId(st).slice(0, 8).toUpperCase() : '' }
 const SHEET_URL = import.meta.env.VITE_SHEET_URL || ''
 const SEEN_KEY = 'nbn:info:seen'
 const DEMO = typeof location !== 'undefined' && new URLSearchParams(location.search).get('demo') === '1'
 const FAST = SPEED > 1 // ?fast=1 lets testers play several days in one sitting
 
+const initialProgress = () => {
+  const st = store()
+  const p = DEMO || !st ? null : loadProgress(st)
+  return p && p.mode === 'retest' && !loadChallenge(st) ? null : p // a retest needs its saved challenge
+}
+
 export default function App() {
+  const [resume] = useState(initialProgress)
   const [ch, setCh] = useState(() => { const st = store(); return st ? loadChallenge(st) : null })
-  const [mode, setMode] = useState('first') // 'first' | 'retest'
+  const [mode, setMode] = useState(resume?.mode ?? 'first') // 'first' | 'retest'
   const [coachBack, setCoachBack] = useState('plan')
   const [coachDay, setCoachDay] = useState(null)
   const [day, setDay] = useState(1)
-  const [screen, setScreen] = useState(DEMO ? 'demo' : 'start')
-  const [idx, setIdx] = useState(0) // question / self-report index
+  const [screen, setScreen] = useState(DEMO ? 'demo' : (resume?.screen ?? 'start'))
+  const [idx, setIdx] = useState(resume?.idx ?? 0) // question / self-report index
   const [run, setRun] = useState(0) // remount key for replays
-  const [rec, setRec] = useState(EMPTY)
-  const [choices, setChoices] = useState([]) // level 2 weight objects
-  const [plan, setPlan] = useState(null) // { top, plan }
+  const [rec, setRec] = useState(resume?.rec ?? EMPTY)
+  const [choices, setChoices] = useState(resume?.choices ?? []) // level 2 weight objects
+  const [plan, setPlan] = useState(resume?.plan ?? null) // { top, plan }
   const [, setSaved] = useState(null)
+
+  // Keep the in-progress round across reloads; drop it once the round is over
+  useEffect(() => {
+    const st = store()
+    if (!st || DEMO) return
+    if (ROUND_SCREENS.includes(screen)) saveProgress(st, { screen, idx, rec, mode, choices, plan })
+    else clearProgress(st)
+  }, [screen, idx, rec, mode, choices, plan])
+
+  // Retry rows that could not be sent earlier: on start and whenever the network returns
+  useEffect(() => {
+    const st = store()
+    if (!SHEET_URL || !st) return undefined
+    const flush = () => { if (loadConsent(st).consent) flushOutbox(st, SHEET_URL) }
+    flush()
+    window.addEventListener('online', flush)
+    return () => window.removeEventListener('online', flush)
+  }, [])
 
   // Opt-in upload: fire-and-forget, only with consent + sheet URL
   const upload = (dayNo, r, top, planIds) => {
@@ -67,7 +95,7 @@ export default function App() {
     if (!SHEET_URL || !st) return
     const { consent, info } = loadConsent(st)
     if (!consent) return
-    sendRow(SHEET_URL, buildRow({
+    sendOrQueue(st, SHEET_URL, buildRow({
       clientId: getClientId(st), day: dayNo, info, total: r.total, level: levelFor(r.total).label, bars: r.bars,
       reasons: top.map((k) => REASON_LABELS[k]), plan: planIds.map((id) => SOLUTIONS[id].title),
     }))
@@ -104,7 +132,7 @@ export default function App() {
   const finished = ch ? nextDay(ch) === null : false
 
   const common = { onClose: home }
-  return <Fragment key={screen}>{renderScreen()}</Fragment>
+  return <><OfflineBanner /><Fragment key={screen}>{renderScreen()}</Fragment></>
 
   function renderScreen() {
   switch (screen) {
@@ -123,12 +151,12 @@ export default function App() {
     case 'demo': return <Demo onClose={() => setScreen('start')} />
     case 'settings':
       return (
-        <Info settings initial={(() => { const st = store(); return st ? loadConsent(st) : null })()} onClose={() => setScreen('start')}
+        <Info settings code={anonCode()} initial={(() => { const st = store(); return st ? loadConsent(st) : null })()} onClose={() => setScreen('start')}
           onDone={(v) => { const st = store(); if (st) saveConsent(st, v); markSeen(); setScreen('start') }} />
       )
     case 'info':
       return (
-        <Info initial={(() => { const st = store(); return st ? loadConsent(st) : null })()} onClose={() => setScreen('start')}
+        <Info code={anonCode()} initial={(() => { const st = store(); return st ? loadConsent(st) : null })()} onClose={() => setScreen('start')}
           onSkip={() => { markSeen(); setScreen('intro1') }}
           onDone={(v) => { const st = store(); if (st) saveConsent(st, v); markSeen(); setScreen('intro1') }} />
       )

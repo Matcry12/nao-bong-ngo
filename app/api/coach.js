@@ -95,35 +95,46 @@ async function readBody(req) {
 }
 
 // Best-effort in-memory rate limiter (per warm instance). Fixed windows.
+// A class can share one school IP, so the main key is IP + anonymous client id (clientMax);
+// a higher per-IP ceiling (ipMax) is the backstop. Without a client id, IP alone gets clientMax.
 export function createRateLimiter({
-  now = Date.now, ipMax = 20, ipWindowMs = 600000, globalMax = 300, globalWindowMs = 3600000, maxKeys = 5000,
+  now = Date.now, clientMax = 20, ipMax = 120, windowMs = 600000, globalMax = 300, globalWindowMs = 3600000, maxKeys = 5000,
 } = {}) {
-  const ips = new Map() // ip -> { start, count }
+  const keys = new Map() // key -> { start, count }
   let g = { start: -Infinity, count: 0 }
   const prune = (t) => {
-    for (const [k, v] of ips) if (t - v.start >= ipWindowMs) ips.delete(k)
-    while (ips.size >= maxKeys) ips.delete(ips.keys().next().value)
+    for (const [k, v] of keys) if (t - v.start >= windowMs) keys.delete(k)
+    while (keys.size >= maxKeys) keys.delete(keys.keys().next().value)
+  }
+  const fresh = (key, t) => {
+    const e = keys.get(key)
+    return e && t - e.start < windowMs ? e : { start: t, count: 0 }
   }
   return {
-    allow(ip) {
+    allow(ip, clientId = null) {
       const t = now()
       if (t - g.start >= globalWindowMs) g = { start: t, count: 0 }
       if (g.count >= globalMax) return false
-      let e = ips.get(ip)
-      if (!e || t - e.start >= ipWindowMs) {
-        if (ips.size >= maxKeys) prune(t)
-        e = { start: t, count: 0 }
+      const checks = clientId
+        ? [[`c:${ip}|${clientId}`, clientMax], [`ip:${ip}`, ipMax]]
+        : [[`n:${ip}`, clientMax]]
+      const entries = checks.map(([k, max]) => [k, max, fresh(k, t)])
+      if (entries.some(([, max, e]) => e.count >= max)) return false
+      if (keys.size >= maxKeys) prune(t)
+      for (const [k, , e] of entries) {
+        e.count++
+        keys.delete(k) // refresh insertion order so the oldest are evicted first
+        keys.set(k, e)
       }
-      if (e.count >= ipMax) return false
-      e.count++
       g.count++
-      ips.delete(ip) // refresh insertion order so the oldest are evicted first
-      ips.set(ip, e)
       return true
     },
-    size: () => ips.size,
+    size: () => keys.size,
   }
 }
+
+const CLIENT_ID_RE = /^[A-Za-z0-9-]{8,64}$/
+export const sanitizeClientId = (v) => (typeof v === 'string' && CLIENT_ID_RE.test(v) ? v : null)
 
 const limiter = createRateLimiter()
 
@@ -147,7 +158,7 @@ export default async function handler(req, res, rateLimiter = limiter) {
   const last = [...messages].reverse().find((m) => m.role === 'user')
   if (last && detectCrisis(last.content)) return res.status(200).json({ crisis: true })
 
-  if (!rateLimiter.allow(clientIp(req))) return res.status(429).json({ error: 'rate_limited' })
+  if (!rateLimiter.allow(clientIp(req), sanitizeClientId(body?.clientId))) return res.status(429).json({ error: 'rate_limited' })
 
   const image = sanitizeImage(body?.image)
   const lastIdx = messages.map((m) => m.role).lastIndexOf('user')
@@ -157,33 +168,57 @@ export default async function handler(req, res, rateLimiter = limiter) {
       : m))
     : messages
 
-  const key = process.env.DEEPSEEK_API_KEY
-  if (!key) return res.status(503).json({ error: 'unavailable' })
+  const payload = (model) => JSON.stringify({
+    model,
+    messages: [
+      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'system', content: contextText(sanitizeContext(body?.context)) },
+      ...outMessages,
+    ],
+    max_tokens: 350,
+    temperature: 0.7,
+    stream: true,
+  })
+  const providers = getProviders(process.env)
+  if (providers.length === 0) return res.status(503).json({ error: 'unavailable' })
+  for (const p of providers) {
+    // true once a response was sent (even a partial one); false = nothing sent, try the next provider
+    if (await tryProvider(p, payload(p.model), image, res)) return
+  }
+  return res.status(503).json({ error: 'unavailable' })
+}
 
+// Primary (DeepSeek by default, overridable) + optional OpenAI-compatible fallback.
+export function getProviders(env = {}) {
+  const list = []
+  if (env.DEEPSEEK_API_KEY) {
+    list.push({
+      url: env.COACH_API_URL || 'https://api.deepseek.com/chat/completions',
+      key: env.DEEPSEEK_API_KEY,
+      model: env.COACH_MODEL || 'deepseek-chat',
+    })
+  }
+  if (env.COACH_FALLBACK_API_URL && env.COACH_FALLBACK_API_KEY && env.COACH_FALLBACK_MODEL) {
+    list.push({ url: env.COACH_FALLBACK_API_URL, key: env.COACH_FALLBACK_API_KEY, model: env.COACH_FALLBACK_MODEL })
+  }
+  return list
+}
+
+async function tryProvider({ url, key }, body, image, res) {
   const ctrl = new AbortController()
   // Timeout covers time to first token; once text flows, allow 30s total.
   let timer = setTimeout(() => ctrl.abort(), image ? 25000 : 15000)
   let started = false
   try {
-    const r = await fetch('https://api.deepseek.com/chat/completions', {
+    const r = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-      body: JSON.stringify({
-        model: 'deepseek-chat',
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          { role: 'system', content: contextText(sanitizeContext(body?.context)) },
-          ...outMessages,
-        ],
-        max_tokens: 350,
-        temperature: 0.7,
-        stream: true,
-      }),
+      body,
       signal: ctrl.signal,
     })
-    if (!r.ok || !r.body) return res.status(503).json({ error: 'unavailable' })
+    if (!r.ok || !r.body) return false
     const reader = r.body.getReader()
-    const crisis = () => { ctrl.abort(); reader.cancel().catch(() => {}); return res.status(200).json({ crisis: true }) }
+    const crisis = () => { ctrl.abort(); reader.cancel().catch(() => {}); res.status(200).json({ crisis: true }); return true }
     const decoder = new TextDecoder()
     const sse = createSseParser()
     let pending = ''
@@ -220,11 +255,12 @@ export default async function handler(req, res, rateLimiter = limiter) {
       if (pending.trimStart().startsWith(CRISIS_MARK)) return crisis()
       emit(pending)
     }
-    if (!started) return res.status(503).json({ error: 'unavailable' })
-    return res.end()
+    if (!started) return false
+    res.end()
+    return true
   } catch {
-    if (started) return res.end()
-    return res.status(503).json({ error: 'unavailable' })
+    if (started) { res.end(); return true }
+    return false
   } finally {
     clearTimeout(timer)
   }

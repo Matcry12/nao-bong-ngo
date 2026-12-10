@@ -1,5 +1,7 @@
 export const CLIENT_KEY = 'nbn:cid'
 export const CONSENT_KEY = 'nbn:consent'
+export const OUTBOX_KEY = 'nbn:outbox'
+export const OUTBOX_MAX = 20
 
 export const HEADERS = [
   'timestamp',
@@ -145,6 +147,56 @@ export async function sendRow(url, row, fetchImpl = globalThis.fetch) {
   } catch {
     return false
   }
+}
+
+const rowKey = (row) => `${row.clientId}|${row.day}`
+
+/** Read queued rows from storage; [] on any problem. */
+export function loadOutbox(storage) {
+  try {
+    const parsed = JSON.parse(storage.getItem(OUTBOX_KEY))
+    return Array.isArray(parsed) ? parsed.filter((r) => r && typeof r === 'object') : []
+  } catch {
+    return []
+  }
+}
+
+function saveOutbox(storage, rows) {
+  try {
+    if (rows.length) storage.setItem(OUTBOX_KEY, JSON.stringify(rows))
+    else storage.removeItem(OUTBOX_KEY)
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+/** Queue a row for later. Same clientId+day replaces the old one; keeps the newest OUTBOX_MAX. */
+export function queueRow(storage, row) {
+  const rows = loadOutbox(storage).filter((r) => rowKey(r) !== rowKey(row))
+  rows.push(row)
+  saveOutbox(storage, rows.slice(-OUTBOX_MAX))
+}
+
+/** Try to send every queued row in order; stop at the first failure. Returns how many were sent. */
+export async function flushOutbox(storage, url, fetchImpl = globalThis.fetch) {
+  if (!url) return 0
+  const rows = loadOutbox(storage)
+  let sent = 0
+  while (sent < rows.length) {
+    if (!(await sendRow(url, rows[sent], fetchImpl))) break
+    sent += 1
+  }
+  if (sent) saveOutbox(storage, loadOutbox(storage).filter((r) => !rows.slice(0, sent).some((s) => rowKey(s) === rowKey(r) && s.timestamp === r.timestamp)))
+  return sent
+}
+
+/** Send now if online; otherwise (or on failure) queue it for the next flush. */
+export async function sendOrQueue(storage, url, row, fetchImpl = globalThis.fetch) {
+  if (!url) return false
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false
+  if (!offline && (await sendRow(url, row, fetchImpl))) return true
+  if (storage) queueRow(storage, row)
+  return false
 }
 
 /** GET the aggregated summary from the sheet endpoint, or null on any problem. */
